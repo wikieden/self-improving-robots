@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>附录 · 缩写与术语表 · RSI 与 WAM/VLA</title>
-<meta name="description" content="附录 · 缩写与术语表 · 《RSI 与 WAM/VLA》：机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<title>附录 · 缩写与术语表 · 从工具到自我进化</title>
+<meta name="description" content="附录 · 缩写与术语表 · 《从工具到自我进化》：机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <link rel="canonical" href="https://wikieden.github.io/self-improving-robots/lessons/appendix-glossary.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="wikieden">
-<meta property="og:title" content="附录 · 缩写与术语表 · RSI 与 WAM/VLA">
-<meta property="og:description" content="附录 · 缩写与术语表 · 《RSI 与 WAM/VLA》：机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<meta property="og:title" content="附录 · 缩写与术语表 · 从工具到自我进化">
+<meta property="og:description" content="附录 · 缩写与术语表 · 《从工具到自我进化》：机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <meta property="og:url" content="https://wikieden.github.io/self-improving-robots/lessons/appendix-glossary.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://wikieden.github.io/self-improving-robots/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="附录 · 缩写与术语表 · RSI 与 WAM/VLA">
+<meta property="og:image:alt" content="附录 · 缩写与术语表 · 从工具到自我进化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wikieden.github.io/self-improving-robots/og.png">
-<meta name="twitter:title" content="附录 · 缩写与术语表 · RSI 与 WAM/VLA">
-<meta name="twitter:description" content="附录 · 缩写与术语表 · 《RSI 与 WAM/VLA》：机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<meta name="twitter:title" content="附录 · 缩写与术语表 · 从工具到自我进化">
+<meta name="twitter:description" content="附录 · 缩写与术语表 · 《从工具到自我进化》：机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -117,9 +117,9 @@ details{border-radius:4px}
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
-<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">RSI 与 WAM/VLA</a><span class="sep">/</span><span>附录 · 缩写与术语表</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从工具到自我进化</a><span class="sep">/</span><span>附录 · 缩写与术语表</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
 <header class="top"><div class="in">
-<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">RSI 与 WAM/VLA</a>
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">从工具到自我进化</a>
 <a href="../lessons/index.html">讲义目录</a>
 <a href="../animations/index.html">动画</a>
 <a href="../review.html">复习卡片</a>
@@ -129,215 +129,465 @@ details{border-radius:4px}
 <a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
 <span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
 </div></header>
-<div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">RSI 与 WAM/VLA</div><a href="index.html">讲义目录</a><a href="01-self-improvement-loop.html"><span class="n">1</span>全景：RL 怎样让 VLA / WAM 自己变强</a><a href="appendix-glossary.html" class="cur">附录 · 缩写与术语表</a></nav><main>
+<div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">从工具到自我进化</div><a href="index.html">讲义目录</a><a href="01-rsi-levels.html"><span class="n">1</span>什么是递归自改进：四个层级和&quot;增益会不会越来越小&quot;</a><a href="02-filter-loop.html"><span class="n">2</span>最小自改进闭环：生成 → 筛选 → 训练</a><a href="03-llm-planner.html"><span class="n">3</span>让大模型当规划器：有用 × 能做、闭环反馈、写程序</a><a href="04-orchestrate-execute.html"><span class="n">4</span>编排 + 执行：快慢两层怎么分工</a><a href="05-vla-tools.html"><span class="n">5</span>VLA 当工具，VLA 自己调工具</a><a href="06-train-planner.html"><span class="n">6</span>训练规划器本身：把 coding agent 的后训练搬到机器人</a><a href="07-agentic-wam.html"><span class="n">7</span>WAM 与 Agentic WAM：把计划、想象和动作放进一个模型</a><a href="08-reward-sources.html"><span class="n">8</span>奖励从哪来：steps-to-go、优势指示、判官</a><a href="09-real-world-practice.html"><span class="n">9</span>真机自练：谁来重置、练什么、怎么改</a><a href="10-skill-library.html"><span class="n">10</span>技能库自己长大：先玩、诊断修复、增删合并</a><a href="11-imagination-rl.html"><span class="n">11</span>在想象里练：世界模型当训练场</a><a href="12-self-improving-wm.html"><span class="n">12</span>世界模型自己变好：验证、自训、修复再拒绝</a><a href="13-risks-evidence.html"><span class="n">13</span>风险与证据：怎样才算真的&quot;自己变强了&quot;</a><a href="14-wrap-up.html"><span class="n">14</span>总复盘：一张图串起整个自改进系统</a><a href="appendix-glossary.html" class="cur">附录 · 缩写与术语表</a></nav><main>
 <h1 id="_1">附录 · 缩写与术语表</h1>
 <blockquote>
-<p>用途：讲义里遇到缩写，先查这一页。每章开头的"本章缩写"只列这一章用到的。整理日期：2026-11-20。<br />
-写法：缩写 = 英文全称（逐词拆开的中文意思）；"第一次出现"指本书讲义里第一次出现的那一章。</p>
+<p>《从工具到自我进化》全书出现过的缩写和术语。每个缩写给英文全称、逐词中文、一句话意思和第一次出现的章。</p>
 </blockquote>
-<h2 id="_2">模型</h2>
+<h2 id="_2">缩写</h2>
 <table>
 <thead>
 <tr>
 <th>缩写</th>
-<th>全称</th>
+<th>英文全称</th>
+<th>逐词</th>
 <th>意思</th>
-<th>第一次出现</th>
+<th>首次</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>VLA</td>
-<td>Vision-Language-Action</td>
-<td>视觉 / 语言 / 动作：看图、听指令、直接出动作的机器人模型</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>AR</td>
+<td>Autoregressive</td>
+<td>自 / 回归</td>
+<td>一个接一个地生成，后面的依赖前面的</td>
+<td>7</td>
 </tr>
 <tr>
-<td>WAM</td>
-<td>World Action Model</td>
-<td>世界 / 动作 / 模型：联合预测未来画面和动作</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>ART</td>
+<td>Agentic Robot with Tool-use</td>
+<td>智能体 / 机器人 / 用工具</td>
+<td>让 VLA 自己调用检测器等工具的框架</td>
+<td>5</td>
 </tr>
 <tr>
-<td>VLM</td>
-<td>Vision-Language Model</td>
-<td>视觉 / 语言 / 模型：看图说话的大模型，常当规划器或判官</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>ASPIRE</td>
+<td>Agentic Skill Programming through Iterative Robot Exploration</td>
+<td>智能体式技能编程 / 迭代 / 机器人探索</td>
+<td>执行 → 诊断 → 修复 → 入库 + 进化搜索</td>
+<td>10</td>
+</tr>
+<tr>
+<td>AW-0</td>
+<td>Agentic World action model（第 0 版）</td>
+<td>智能体 / 世界动作模型</td>
+<td>代码、视频、动作三个专家的 WAM</td>
+<td>7</td>
+</tr>
+<tr>
+<td>BC</td>
+<td>Behavior Cloning</td>
+<td>行为 / 克隆</td>
+<td>照着示范学动作</td>
+<td>2</td>
+</tr>
+<tr>
+<td>C / V / A</td>
+<td>Code / Video / Action</td>
+<td>代码 / 视频 / 动作</td>
+<td>AW-0 的三个专家</td>
+<td>7</td>
+</tr>
+<tr>
+<td>CaP</td>
+<td>Code as Policies</td>
+<td>代码 / 作为 / 策略</td>
+<td>让 LLM 写程序调原语当策略</td>
+<td>3</td>
+</tr>
+<tr>
+<td>CoT</td>
+<td>Chain-of-Thought</td>
+<td>思维 / 链</td>
+<td>先写推理过程再回答</td>
+<td>2</td>
+</tr>
+<tr>
+<td>DGM</td>
+<td>Darwin Gödel Machine</td>
+<td>达尔文 / 哥德尔 / 机器</td>
+<td>改自己源代码的 coding agent</td>
+<td>1</td>
+</tr>
+<tr>
+<td>EAP</td>
+<td>Entangled Action Pairs</td>
+<td>纠缠 / 动作 / 对</td>
+<td>正向操作 + 逆向复原，自己重置场景</td>
+<td>9</td>
+</tr>
+<tr>
+<td>ECoT</td>
+<td>Embodied Chain-of-Thought</td>
+<td>具身 / 思维链</td>
+<td>VLA 出动作前先写计划、框、末端位置</td>
+<td>5</td>
 </tr>
 <tr>
 <td>EFM</td>
 <td>Embodied Foundation Model</td>
 <td>具身 / 基础 / 模型</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>机器人用的大模型</td>
+<td>8</td>
+</tr>
+<tr>
+<td>ER</td>
+<td>Embodied Reasoning</td>
+<td>具身 / 推理</td>
+<td>Gemini Robotics 的编排者模型</td>
+<td>4</td>
+</tr>
+<tr>
+<td>ExIt</td>
+<td>Expert Iteration</td>
+<td>专家 / 迭代</td>
+<td>搜索出好解 → 模仿 → 再搜索</td>
+<td>2</td>
+</tr>
+<tr>
+<td>GR</td>
+<td>Gemini Robotics</td>
+<td>—</td>
+<td>Google DeepMind 的机器人模型族</td>
+<td>4</td>
+</tr>
+<tr>
+<td>GRPO</td>
+<td>Group Relative Policy Optimization</td>
+<td>组 / 相对 / 策略 / 优化</td>
+<td>同一题采一组，和组平均比算优势</td>
+<td>6</td>
 </tr>
 <tr>
 <td>IDM</td>
 <td>Inverse Dynamics Model</td>
-<td>逆 / 动力学 / 模型：看前后两帧，反推中间做了什么动作</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>逆 / 动力学 / 模型</td>
+<td>从前后两个状态反推动作</td>
+<td>12</td>
 </tr>
-</tbody>
-</table>
-<h2 id="_3">学习方法</h2>
-<table>
-<thead>
 <tr>
-<th>缩写</th>
-<th>全称</th>
-<th>意思</th>
-<th>第一次出现</th>
+<td>LLM</td>
+<td>Large Language Model</td>
+<td>大 / 语言 / 模型</td>
+<td></td>
+<td>2</td>
 </tr>
-</thead>
-<tbody>
+<tr>
+<td>LMP</td>
+<td>Language Model Program</td>
+<td>语言模型 / 程序</td>
+<td>CaP 里 LLM 写出的程序</td>
+<td>3</td>
+</tr>
+<tr>
+<td>LOO</td>
+<td>Leave-One-Out</td>
+<td>留 / 一 / 出</td>
+<td>把自己排除后算平均</td>
+<td>6</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Low-Rank Adaptation</td>
+<td>低秩 / 适配</td>
+<td>冻结原权重、只训小的低秩增量</td>
+<td>5</td>
+</tr>
+<tr>
+<td>MC</td>
+<td>Monte Carlo</td>
+<td>蒙特卡洛</td>
+<td>用整段真实回报估计价值</td>
+<td>8</td>
+</tr>
+<tr>
+<td>MERL</td>
+<td>Model-Evolving Reinforcement Learning</td>
+<td>模型 / 进化 / 强化学习</td>
+<td>按可信度控制想象比例和时域</td>
+<td>11</td>
+</tr>
+<tr>
+<td>MFRL</td>
+<td>Model-Free RL</td>
+<td>无模型 / 强化学习</td>
+<td>不用世界模型、直接在环境里学</td>
+<td>11</td>
+</tr>
+<tr>
+<td>MLLM</td>
+<td>Multimodal Large Language Model</td>
+<td>多模态 / 大 / 语言模型</td>
+<td></td>
+<td>4</td>
+</tr>
+<tr>
+<td>MoT</td>
+<td>Mixture-of-Transformers</td>
+<td>Transformer / 混合</td>
+<td>每种模态一个专家，注意力共享</td>
+<td>7</td>
+</tr>
+<tr>
+<td>MT</td>
+<td>Motion Transfer</td>
+<td>动作 / 迁移</td>
+<td>Gemini Robotics 1.5 跨本体学动作的机制</td>
+<td>4</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>Numerical Python</td>
+<td>数值 / Python</td>
+<td>Python 数组计算库</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PLD</td>
+<td>Probe, Learn, Distill</td>
+<td>探测 / 学习 / 蒸馏</td>
+<td>残差 RL 探失败区，再蒸馏回 VLA</td>
+<td>9</td>
+</tr>
+<tr>
+<td>R²-WAM</td>
+<td>Repair-and-Reject WAM</td>
+<td>修复 / 和 / 拒绝</td>
+<td>先修动作一致性，再负向微调差样本</td>
+<td>12</td>
+</tr>
+<tr>
+<td>RATs</td>
+<td>Robotics Agent Teams</td>
+<td>机器人 / 智能体 / 团队</td>
+<td>先自主玩耍、攒技能库</td>
+<td>10</td>
+</tr>
+<tr>
+<td>RECAP</td>
+<td>RL with Experience and Corrections via Advantage-conditioned Policies</td>
+<td>经验与纠正 / 优势条件策略的 RL</td>
+<td>π*0.6 的二值优势指示</td>
+<td>8</td>
+</tr>
+<tr>
+<td>REINFORCE</td>
+<td>REward Increment = Nonnegative Factor × Offset Reinforcement × Characteristic Eligibility</td>
+<td>奖励增量 = 非负因子 × 偏移强化 × 特征资格</td>
+<td>最基本的策略梯度</td>
+<td>8</td>
+</tr>
 <tr>
 <td>RL</td>
 <td>Reinforcement Learning</td>
-<td>强化 / 学习：靠奖励试错改进</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>强化 / 学习</td>
+<td></td>
+<td>6</td>
 </tr>
 <tr>
 <td>RSI</td>
 <td>Recursive Self-Improvement</td>
-<td>递归 / 自我 / 改进：改进后的系统再去改进自己</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>递归 / 自我 / 改进</td>
+<td>改进后的系统去产生下一轮改进</td>
+<td>1</td>
 </tr>
 <tr>
-<td>IL</td>
-<td>Imitation Learning</td>
-<td>模仿 / 学习</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>BC</td>
-<td>Behavior Cloning</td>
-<td>行为 / 克隆：直接回归示范动作，IL 最简单的做法</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>SANS</td>
+<td>Successful And Near-Successful</td>
+<td>成功 / 和 / 接近成功</td>
+<td>World-VLA-Loop 的世界模型训练数据</td>
+<td>11</td>
 </tr>
 <tr>
 <td>SFT</td>
 <td>Supervised Fine-Tuning</td>
 <td>有监督 / 微调</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>PPO</td>
-<td>Proximal Policy Optimization</td>
-<td>近端 / 策略 / 优化：限制每次更新幅度的策略梯度算法</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>GRPO</td>
-<td>Group Relative Policy Optimization</td>
-<td>组内 / 相对 / 策略优化：用同组尝试的平均奖励当基线，不要 critic</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>AWR</td>
-<td>Advantage-Weighted Regression</td>
-<td>优势 / 加权 / 回归：按 <span class="arithmatex">\(\exp(A/\beta)\)</span> 给样本加权再回归</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-</tbody>
-</table>
-<h2 id="_4">论文里的方法名</h2>
-<table>
-<thead>
-<tr>
-<th>缩写</th>
-<th>全称</th>
-<th>意思</th>
-<th>第一次出现</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>RECAP</td>
-<td>RL with Experience and Corrections via Advantage-conditioned Policies</td>
-<td>经验与纠正 / 优势条件策略的 RL（π*0.6）</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>PLD</td>
-<td>Probe, Learn, Distill</td>
-<td>探测 / 学习 / 蒸馏：残差 RL 探失败区再蒸馏回 VLA</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>EAP</td>
-<td>Entangled Action Pairs</td>
-<td>纠缠 / 动作 / 对：正向操作 + 逆向复原配对，场景自己重置（RoboClaw）</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>WAV</td>
-<td>World Action Verifier</td>
-<td>世界 / 动作 / 验证器：让世界模型发现自己的预测错误</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>MERL</td>
-<td>Model-Evolving Reinforcement Learning</td>
-<td>模型 / 进化 / 强化学习：模拟器随策略一起更新，按可信度用想象数据</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>IG-RFT</td>
-<td>Interaction-Guided Reinforced Fine-Tuning</td>
-<td>交互 / 引导 / 强化微调</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
-</tr>
-<tr>
-<td>SC-VLA</td>
-<td>Self-Correcting VLA</td>
-<td>自我纠正 VLA</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td></td>
+<td>6</td>
 </tr>
 <tr>
 <td>STaR</td>
 <td>Self-Taught Reasoner</td>
-<td>自学 / 推理者：只留答对的推理再训练</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>自学 / 推理者</td>
+<td>生成推理 → 留对的 → 再训</td>
+<td>1</td>
+</tr>
+<tr>
+<td>SWE-bench</td>
+<td>Software Engineering benchmark</td>
+<td>软件 / 工程 / 基准</td>
+<td>修真实 GitHub issue 的评测</td>
+<td>1</td>
+</tr>
+<tr>
+<td>TAPT</td>
+<td>Tool-Aligned Post-Training</td>
+<td>工具 / 对齐 / 后训练</td>
+<td>训 VLA 工具照调用去做</td>
+<td>5</td>
+</tr>
+<tr>
+<td>VAE</td>
+<td>Variational Autoencoder</td>
+<td>变分 / 自编码器</td>
+<td>把图像压进潜空间</td>
+<td>7</td>
+</tr>
+<tr>
+<td>VLA</td>
+<td>Vision-Language-Action</td>
+<td>视觉 / 语言 / 动作</td>
+<td>看图听话出动作的模型</td>
+<td>1</td>
+</tr>
+<tr>
+<td>VLM</td>
+<td>Vision-Language Model</td>
+<td>视觉 / 语言 / 模型</td>
+<td>看图说话的模型</td>
+<td>3</td>
+</tr>
+<tr>
+<td>VQA</td>
+<td>Visual Question Answering</td>
+<td>视觉 / 问答</td>
+<td></td>
+<td>3</td>
+</tr>
+<tr>
+<td>WAM</td>
+<td>World Action Model</td>
+<td>世界 / 动作 / 模型</td>
+<td>同时预测未来画面和动作</td>
+<td>1</td>
+</tr>
+<tr>
+<td>WAV</td>
+<td>World Action Verifier</td>
+<td>世界 / 动作 / 验证器</td>
+<td>用前向 / 逆向不对称让世界模型找自己的错</td>
+<td>12</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_5">术语</h2>
+<h2 id="_3">术语</h2>
 <table>
 <thead>
 <tr>
 <th>术语</th>
 <th>意思</th>
-<th>第一次出现</th>
+<th>章</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>exposure bias（暴露偏差）</td>
-<td>训练时只见过专家状态，部署时一偏离就不会纠正</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>四个层级 L1–L4</td>
+<td>episode 内纠正 → 持久改进 → 版本继承 → 改进流程本身</td>
+<td>1</td>
 </tr>
 <tr>
-<td>advantage（优势）</td>
-<td><span class="arithmatex">\(A = Q - V\)</span>：这个动作比平常好多少</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>过滤式 BC（filtered BC）</td>
+<td>只在成功样本上做行为克隆</td>
+<td>2</td>
 </tr>
 <tr>
-<td>steps-to-go（剩余步数）</td>
-<td>预测离完成还差几步，可当进度奖励和成功检测器</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>rationalization</td>
+<td>带着正确答案倒推推理过程</td>
+<td>2</td>
 </tr>
 <tr>
-<td>residual policy（残差策略）</td>
-<td><span class="arithmatex">\(a = a_{\text{base}} + a_{\text{res}}\)</span>：在冻结的大策略上加一个小修正</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>奖励黑客（reward hacking）</td>
+<td>策略专攻打分器的盲点</td>
+<td>2、13</td>
 </tr>
 <tr>
-<td>co-evolving（共同进化）</td>
-<td>策略和世界模型交替更新（World-VLA-Loop）</td>
-<td><a href="../lessons/01-self-improvement-loop.html">第 1 章</a></td>
+<td>affordance（可供性）</td>
+<td>当前场景下某技能做得成的概率</td>
+<td>3</td>
+</tr>
+<tr>
+<td>编排者（orchestrator）</td>
+<td>拆任务、判成败、调工具的上层模型</td>
+<td>4</td>
+</tr>
+<tr>
+<td>事件触发</td>
+<td>执行者出事或完成时才叫醒规划者</td>
+<td>5</td>
+</tr>
+<tr>
+<td>忠实度（fidelity）</td>
+<td>VLA 照着调用去做的概率</td>
+<td>5</td>
+</tr>
+<tr>
+<td>留一法优势</td>
+<td><span class="arithmatex">\(R_i\)</span> 减其余 <span class="arithmatex">\(G-1\)</span> 次的平均</td>
+<td>6</td>
+</tr>
+<tr>
+<td>块因果（block-causal）</td>
+<td>块内互看，后块看前块</td>
+<td>7</td>
+</tr>
+<tr>
+<td>masked 离散扩散</td>
+<td>从全 [MASK] 一步步揭开 token</td>
+<td>7</td>
+</tr>
+<tr>
+<td>flow matching</td>
+<td>学从噪声到数据的直线速度场</td>
+<td>7</td>
+</tr>
+<tr>
+<td>steps-to-go</td>
+<td>还要几步能完成</td>
+<td>8</td>
+</tr>
+<tr>
+<td>优势指示（improvement indicator）</td>
+<td><span class="arithmatex">\(\mathbb 1[A &gt; \epsilon]\)</span>，当条件喂给策略</td>
+<td>8</td>
+</tr>
+<tr>
+<td>残差策略</td>
+<td>基础动作 + 小修正</td>
+<td>9</td>
+</tr>
+<tr>
+<td>novel yet learnable</td>
+<td>新颖又学得会的练习</td>
+<td>10</td>
+</tr>
+<tr>
+<td>进化搜索</td>
+<td>一代多个候选，留最好的当父本</td>
+<td>10</td>
+</tr>
+<tr>
+<td>钻想象空子（model exploitation）</td>
+<td>策略被世界模型的错误高奖励吸引</td>
+<td>11</td>
+</tr>
+<tr>
+<td>循环一致（cycle consistency）</td>
+<td>子目标 → 逆模型反推动作 → 前向预测，能否绕回来</td>
+<td>12</td>
+</tr>
+<tr>
+<td>objective hacking</td>
+<td>DGM 报告的"优化可量化指标而非真实目标"</td>
+<td>13</td>
+</tr>
+<tr>
+<td>优化器诅咒</td>
+<td>在有误差的分数上取最大值，选中的系统性高估</td>
+<td>11、13</td>
 </tr>
 </tbody>
 </table>
-</main><aside class="otoc" aria-label="本页目录"><div class="h">本页</div><a href="#_2">模型</a><a href="#_3">学习方法</a><a href="#_4">论文里的方法名</a><a href="#_5">术语</a></aside></div>
+</main><aside class="otoc" aria-label="本页目录"><div class="h">本页</div><a href="#_2">缩写</a><a href="#_3">术语</a></aside></div>
 <div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
 <footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/self-improving-robots">github.com/wikieden/self-improving-robots</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
 <script>(function(){var d=document.documentElement,K=["s","m","l","xl"];

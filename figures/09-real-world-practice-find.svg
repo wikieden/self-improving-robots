@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">FIND 挑练什么：哪里弱练哪里，做不了的先不练</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">近期成功率 30%、60%、95%，权重 1 − 成功率（下限 ε = 0.1）= 0.7、0.4、0.1，归一化 0.58、0.33、0.08；任务 1 当前做不了 → 0、0.8、0.2。</text>
+<line x1="110.0" y1="270.0" x2="730.0" y2="270.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="274.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="110.0" y1="221.1" x2="730.0" y2="221.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="225.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.2</text>
+<line x1="110.0" y1="172.2" x2="730.0" y2="172.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="176.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.4</text>
+<line x1="110.0" y1="123.3" x2="730.0" y2="123.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="127.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.6</text>
+<line x1="110.0" y1="74.4" x2="730.0" y2="74.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="78.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.8</text>
+<line x1="110.0" y1="270.0" x2="730.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<rect x="151.3" y="127.5" width="57.9" height="142.5" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="180.3" y="122.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">0.58</text>
+<rect x="217.5" y="270.0" width="57.9" height="0.0" rx="2" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="246.4" y="265.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">0.00</text>
+<text x="213.3" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">任务 1（30%）</text>
+<rect x="358.0" y="188.6" width="57.9" height="81.4" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="386.9" y="183.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">0.33</text>
+<rect x="424.1" y="74.4" width="57.9" height="195.6" rx="2" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="453.1" y="69.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">0.80</text>
+<text x="420.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">任务 2（60%）</text>
+<rect x="564.7" y="249.7" width="57.9" height="20.3" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="593.6" y="244.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">0.08</text>
+<rect x="630.8" y="221.1" width="57.9" height="48.9" rx="2" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="659.7" y="216.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="normal">0.20</text>
+<text x="626.7" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">任务 3（95%）</text>
+<line x1="560.0" y1="68.0" x2="582.0" y2="68.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="588.0" y="72.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">按弱项挑的概率</text>
+<line x1="560.0" y1="86.0" x2="582.0" y2="86.0" stroke="#16a34a" stroke-width="2.5"/>
+<text x="588.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">再去掉做不了的</text>
+</svg>

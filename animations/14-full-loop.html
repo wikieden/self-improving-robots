@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自改进系统全景</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 14 章 · 一轮自改进，数据怎么走一圈</h1>
+<p class="sub">配套讲义：<a href="../lessons/14-wrap-up.html">第 14 章 · 总复盘：一张图串起整个自改进系统</a> 第一、二步。每个方框标了讲它的章。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 420"></svg></div>
+<div class="stats"><div class="stat"><div class="l">第几步</div><div class="v" id="sk">0 / 8</div></div><div class="stat"><div class="l">这一步</div><div class="v" id="s1" style="font-size:15px">–</div></div></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：按顺序亮起的方框就是一轮自改进：规划者挑练什么 → 执行者在真机或想象里做 → 奖励模型打分 → 筛选 → 更新权重、技能库和世界模型 → 下一轮。最后一步亮起"评估与证据"：它不参与训练，只负责说"这一轮真的变强了吗"。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');let k;
+const B=[{n:'规划者 VLM / agent',c:'3–6、9',x:250,y:20},{n:'执行者 VLA / 技能',c:'3–5、9',x:470,y:110},{n:'世界模型（想象）',c:'7、11、12',x:470,y:240},{n:'奖励 / 价值 / 判官',c:'8',x:250,y:320},{n:'筛选',c:'2',x:30,y:240},{n:'更新：权重 / 技能库',c:'6、10',x:30,y:110},{n:'世界模型自己变好',c:'12',x:250,y:170},{n:'评估与证据（独立）',c:'13',x:470,y:350}];
+const E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,2]];
+const S=['规划者按弱项挑下一个练习、写计划','执行者在真机上做，或在世界模型里想象','想象出结果（真机就直接观察）','奖励 / 价值模型给每段打分','筛掉失败和不可信的经验','用留下的经验更新执行者、规划者和技能库','真机经验也拿来修世界模型','独立评测：这一轮真的变强了吗'];
+function reset(){k=0;draw()}
+function draw(){clear(sv);const on=k>0?k-1:-1;
+  E.forEach(([a,b],i)=>{const A=B[a],C=B[b];el('line',{x1:A.x+90,y1:A.y+30,x2:C.x+90,y2:C.y+30,stroke:'var(--line)','stroke-width':2},sv)});
+  B.forEach((b,i)=>{const hi=i==on;el('rect',{x:b.x,y:b.y,width:180,height:60,rx:10,fill:hi?'var(--accent-bg)':'var(--card)',stroke:hi?'var(--accent)':'var(--line)','stroke-width':hi?3:1},sv);
+    txt(b.n,{x:b.x+90,y:b.y+26,'text-anchor':'middle'},sv);txt('第 '+b.c+' 章',{x:b.x+90,y:b.y+46,'text-anchor':'middle',class:'m'},sv)});
+  $('sk').textContent=k+' / 8';$('s1').textContent=k?S[k-1]:'–'}
+function next(){if(k>=8)return false;k++;draw();return true}
+setupPlayer({captureSeed:7,reset,next},1000);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

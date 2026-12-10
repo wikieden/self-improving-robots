@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">生成 → 筛选 → 训练，转五轮：筛选器准不准决定走向</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">准的筛选器只留真成功，五轮到 0.87；失败有 30% 被误留只是变慢；有漏洞（D 只成功 10% 却判成功 95%）停在 0.58 左右，还会回落。</text>
+<line x1="110.0" y1="259.8" x2="730.0" y2="259.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="263.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">40%</text>
+<line x1="110.0" y1="219.5" x2="730.0" y2="219.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="223.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">50%</text>
+<line x1="110.0" y1="179.1" x2="730.0" y2="179.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="183.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">60%</text>
+<line x1="110.0" y1="138.8" x2="730.0" y2="138.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="142.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">70%</text>
+<line x1="110.0" y1="98.4" x2="730.0" y2="98.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="102.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">80%</text>
+<line x1="110.0" y1="58.1" x2="730.0" y2="58.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="62.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">90%</text>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="110.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">0</text>
+<line x1="234.0" y1="50.0" x2="234.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="234.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1</text>
+<line x1="358.0" y1="50.0" x2="358.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="358.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">2</text>
+<line x1="482.0" y1="50.0" x2="482.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="482.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">3</text>
+<line x1="606.0" y1="50.0" x2="606.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="606.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4</text>
+<line x1="730.0" y1="50.0" x2="730.0" y2="280.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="730.0" y="295.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5</text>
+<line x1="110.0" y1="280.0" x2="730.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="280.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="420.0" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">第几轮</text>
+<text transform="translate(70.0,165.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">真实成功率</text>
+<polyline points="110.0,251.8 234.0,177.1 358.0,124.6 482.0,95.6 606.0,79.5 730.0,70.2" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="110.0" cy="251.8" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="234.0" cy="177.1" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="358.0" cy="124.6" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="482.0" cy="95.6" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="606.0" cy="79.5" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<circle cx="730.0" cy="70.2" r="4" fill="#16a34a" stroke="#16a34a" stroke-width="0.5"/>
+<polyline points="110.0,251.8 234.0,215.0 358.0,177.5 482.0,145.2 606.0,119.4 730.0,100.4" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="110.0" cy="251.8" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="234.0" cy="215.0" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="358.0" cy="177.5" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="482.0" cy="145.2" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="606.0" cy="119.4" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<circle cx="730.0" cy="100.4" r="4" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<polyline points="110.0,251.8 234.0,211.4 358.0,191.2 482.0,185.2 606.0,185.2 730.0,187.6" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="110.0" cy="251.8" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0.5"/>
+<circle cx="234.0" cy="211.4" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0.5"/>
+<circle cx="358.0" cy="191.2" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0.5"/>
+<circle cx="482.0" cy="185.2" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0.5"/>
+<circle cx="606.0" cy="185.2" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0.5"/>
+<circle cx="730.0" cy="187.6" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="0.5"/>
+<line x1="140.0" y1="76.0" x2="162.0" y2="76.0" stroke="#16a34a" stroke-width="2.5"/>
+<text x="168.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">准的筛选器</text>
+<line x1="140.0" y1="94.0" x2="162.0" y2="94.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="168.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">带噪：失败 30% 被误留</text>
+<line x1="140.0" y1="112.0" x2="162.0" y2="112.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="168.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">有漏洞：排序和真实好坏不一致</text>
+</svg>

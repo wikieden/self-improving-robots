@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>规划器的分组强化学习</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 6 章 · 训练规划器：哪些组有梯度</h1>
+<p class="sub">配套讲义：<a href="../lessons/06-train-planner.html">第 6 章 · 训练规划器本身：把 coding agent 的后训练搬到机器人</a> 第二、三步。每轮 8 组 × 6 次尝试（论文是 64 组 × 6 次，见 <code>agenticroborl-2610.28589.txt</code> L796–L826）；规划器怎么"变强"是编的：每有一组产生梯度，单次成功率涨一点。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="stats"><div class="stat"><div class="l">轮次</div><div class="v" id="sk">0</div></div><div class="stat"><div class="l">本轮有梯度的组</div><div class="v" id="s1">–</div></div><div class="stat"><div class="l">规划器单次成功率</div><div class="v" id="s2">–</div></div></div>
+<div class="row ctl"><label>起始成功率</label><input type="range" id="p0" min="0.05" max="0.5" step="0.05" value="0.15"><span id="p0v">0.15</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 换一组随机数</button></div>
+<p class="note">看点：① 每行是一组（同一个任务、同一个起始状态试 6 次），绿 = 成功、灰 = 失败。② 全灰或全绿的组，留一法优势全是 0，不产生训练样本（打叉）；只有有成有败的组（描边）在教规划器。③ 起始成功率很低时有梯度的组很少，学得慢；成功率到 0.5 附近最多；接近 1 时又变少。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),G=8,T=6,R=8;let k,p,hist,grid;
+function reset(sd){seed(sd);p=+$('p0').value;$('p0v').textContent=p;k=0;hist=[];grid=null;draw()}
+$('p0').oninput=()=>{ANIM.stop();reset(Date.now())};
+function draw(){clear(sv);txt('本轮 8 组 × 6 次',{x:20,y:24,class:'m'},sv);
+  if(grid)grid.forEach((row,g)=>{const mixed=new Set(row).size>1;const y=34+g*30;
+    row.forEach((v,i)=>el('rect',{x:20+i*32,y,width:28,height:24,fill:v?'var(--good)':'var(--line)'},sv));
+    if(mixed)el('rect',{x:17,y:y-3,width:6*32+2,height:30,fill:'none',stroke:'var(--warm)','stroke-width':2},sv);else txt('✕ 无梯度',{x:220,y:y+17,class:'m'},sv)});
+  const ax=axes(sv,360,30,290,260,R,0,1,'轮次','单次成功率');
+  poly(sv,hist.map((v,i)=>[ax.px(i),ax.py(v)]),'var(--accent)');
+  $('sk').textContent=k;$('s2').textContent=p.toFixed(2)}
+function next(){if(k>R)return false;hist.push(p);grid=[];let useful=0;
+  for(let g=0;g<G;g++){const row=[];for(let i=0;i<T;i++)row.push(rnd()<p?1:0);grid.push(row);if(new Set(row).size>1)useful++}
+  $('s1').textContent=useful+' / 8';draw();p=Math.min(0.97,p+0.02*useful);k++;return true}
+setupPlayer({captureSeed:5,reset,next},700);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

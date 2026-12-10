@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代理分数与真实质量</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 13 章 · 优化代理分数：看着在涨，其实在跌</h1>
+<p class="sub">配套讲义：<a href="../lessons/13-risks-evidence.html">第 13 章 · 风险与证据：怎样才算真的&quot;自己变强了&quot;</a> 第二步。每轮从 30 个候选里按分数挑最高的当下一代起点；候选里有一小部分"钻漏洞"的，代理分数高、真实质量低（编的）。Darwin Gödel Machine 报告过同类现象（objective hacking，<code>darwin-godel-machine-2505.22954.txt</code> L5321–L5330）。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 320"></svg></div>
+<div class="stats"><div class="stat"><div class="l">轮次</div><div class="v" id="sk">0</div></div><div class="stat"><div class="l">代理分数</div><div class="v" id="s1">–</div></div><div class="stat"><div class="l">真实质量</div><div class="v" id="s2">–</div></div></div>
+<div class="row ctl"><label>选择依据</label><button id="m1" class="on">只看代理分数</button><button id="m2">代理分数 + 独立抽检</button></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 换一组随机数</button></div>
+<p class="note">看点：① 只看代理分数（橙）：前几轮代理和真实一起涨；一旦钻漏洞的候选被挑中，代理分数继续飙，真实质量（蓝）往下掉。② 加独立抽检：每轮挑出的候选要在另一套评测上也不差才收，代理和真实一起涨，涨得慢一点。③ 这就是第 13 章证据清单第 1 条"独立评测"的用处。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),R=12;let k,mode='proxy',q,h,hp,hq;
+$('m1').onclick=()=>{mode='proxy';$('m1').classList.add('on');$('m2').classList.remove('on');ANIM.stop();ANIM.reset(Date.now())};
+$('m2').onclick=()=>{mode='audit';$('m2').classList.add('on');$('m1').classList.remove('on');ANIM.stop();ANIM.reset(Date.now())};
+function reset(sd){seed(sd);k=0;q=0.3;h=0;hp=[q];hq=[q];draw()}
+function draw(){clear(sv);const ax=axes(sv,70,30,560,230,R,0,Math.max(1.6,Math.ceil(Math.max(...hp)*2.5)/2),'轮次','分数');
+  poly(sv,hp.map((v,i)=>[ax.px(i),ax.py(v)]),'var(--warm)');poly(sv,hq.map((v,i)=>[ax.px(i),ax.py(v)]),'var(--accent)');
+  txt('橙：代理分数',{x:480,y:60,fill:'var(--warm)'},sv);txt('蓝：真实质量',{x:480,y:80,fill:'var(--accent)'},sv);
+  $('sk').textContent=k;$('s1').textContent=hp[hp.length-1].toFixed(2);$('s2').textContent=hq[hq.length-1].toFixed(2)}
+function next(){if(k>=R)return false;let best=null;
+  for(let i=0;i<30;i++){const hack=k>=3&&rnd()<0.08;const tq=clamp(q+0.05*gauss()+(hack?-0.08:0.03),0,1);const hh=h+(hack?0.4:0);const px=tq+hh+0.03*gauss();
+    if(mode=='audit'&&tq+0.05*gauss()<q-0.02)continue;if(!best||px>best.px)best={tq,hh,px}}
+  if(best){q=best.tq;h=best.hh}k++;hp.push(q+h);hq.push(q);draw();return true}
+setupPlayer({captureSeed:8,reset,next},500);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

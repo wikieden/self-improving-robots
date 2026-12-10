@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">EVO-WAM 的两道筛子：VLM 判做完没，IDM 判动作对不对得上</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">100 条想象 rollout，VLM 判做完的 40%，其中 IDM 判动作一致的 60%：最后留 24% 回去训练自己。缺一道筛子，就会混进假成功或对不上的动作。</text>
+<rect x="150.0" y="70.0" width="600.0" height="40.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="450.0" y="96.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">生成的 rollout 100%</text>
+<rect x="330.0" y="130.0" width="240.0" height="40.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="450.0" y="156.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">VLM：做完了 40%</text>
+<rect x="378.0" y="190.0" width="144.0" height="40.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.8"/>
+<text x="450.0" y="216.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">IDM：动作对得上 24%</text>
+</svg>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EVO-WAM 两道筛子</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 12 章 · EVO-WAM：自己生成、两道筛子、再训自己</h1>
+<p class="sub">配套讲义：<a href="../lessons/12-self-improving-wm.html">第 12 章 · 世界模型自己变好：验证、自训、修复再拒绝</a> 第二步。流程来自 <code>evo-wam-2609.38057.txt</code> L29–L35、L101；每轮 20 条 rollout，成功率怎么涨是编的。<br>缩写：WAM = World Action Model（世界 / 动作 / 模型）；VLM = Vision-Language Model；IDM = Inverse Dynamics Model（逆 / 动力学 / 模型）。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="stats"><div class="stat"><div class="l">轮次</div><div class="v" id="sk">0</div></div><div class="stat"><div class="l">本轮留下</div><div class="v" id="s1">–</div></div><div class="stat"><div class="l">真实成功率</div><div class="v" id="s2">–</div></div></div>
+<div class="row ctl"><label>逆动力学检查</label><button id="ig" class="on">开</button></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 换一组随机数</button></div>
+<p class="note">看点：① 每个格子是 WAM 自己想象出来的一条"视频 + 动作"。第一道筛子（VLM）只看视频：任务做完了没有。第二道（IDM）看动作和视频对不对得上：视频里做完了、动作却是乱的，执行起来照样失败。② 两道都过的（绿）拿来训 WAM，下一轮再生成。③ 关掉 IDM 检查：橙色格子（视频像成功、动作对不上）也混进训练数据，成功率涨得慢、还会被拖下来。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),R=6,N=20;let k,p,idm=true,cells,hist;
+$('ig').onclick=()=>{idm=!idm;$('ig').textContent=idm?'开':'关';$('ig').classList.toggle('on',idm);ANIM.stop();ANIM.reset(Date.now())};
+function reset(sd){seed(sd);k=0;p=0.27;cells=null;hist=[p];draw()}
+function draw(){clear(sv);
+  if(cells)cells.forEach((c,i)=>{const x=20+(i%5)*62,y=30+Math.floor(i/5)*62;const f=c.kind=='ok'?'var(--good)':c.kind=='mis'?(idm?'var(--line)':'var(--amber)'):'var(--line)';
+    el('rect',{x,y,width:56,height:56,fill:f,opacity:c.kind=='fail'?0.5:0.9},sv);txt(c.kind=='ok'?'✓✓':c.kind=='mis'?'✓✗':'✗',{x:x+28,y:y+34,'text-anchor':'middle'},sv)});
+  txt('✓✓ 两道都过；✓✗ 视频像成功、动作对不上；✗ 没做完',{x:20,y:300,class:'m'},sv);
+  const ax=axes(sv,380,30,270,250,R,0,1,'轮次','真实成功率');poly(sv,hist.map((v,i)=>[ax.px(i),ax.py(v)]),idm?'var(--good)':'var(--amber)');
+  $('sk').textContent=k;$('s2').textContent=p.toFixed(2)}
+function next(){if(k>=R)return false;cells=[];let ok=0,mis=0;
+  for(let i=0;i<N;i++){const r=rnd();const kind=r<p?'ok':r<p+0.25?'mis':'fail';cells.push({kind});if(kind=='ok')ok++;if(kind=='mis')mis++}
+  const kept=idm?ok:ok+mis;$('s1').textContent=kept+' / 20';
+  const purity=ok/Math.max(1,kept);p=clamp(p+0.12*purity*(1-p)-0.05*(1-purity),0.05,0.95);k++;hist.push(p);draw();return true}
+setupPlayer({captureSeed:6,reset,next},900);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

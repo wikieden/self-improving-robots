@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>固定改进器 vs 会改进自己的改进器</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 1 章 · 递归自改进：增益会不会越来越小</h1>
+<p class="sub">配套讲义：<a href="../lessons/01-rsi-levels.html">第 1 章 · 什么是递归自改进：四个层级和&quot;增益会不会越来越小&quot;</a> 第三步。数字是编的：每轮补上剩余差距 (1 − p) 的比例 a。<br>缩写：RSI = Recursive Self-Improvement（递归 / 自我 / 改进）。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="stats">
+<div class="stat"><div class="l">轮次 k</div><div class="v" id="sk">0</div></div>
+<div class="stat"><div class="l">固定改进器：本轮增益</div><div class="v" id="s1">–</div></div>
+<div class="stat"><div class="l">改进器也变好：本轮增益</div><div class="v" id="s2">–</div></div>
+</div>
+<div class="row ctl"><label>每轮补上的比例 a</label><input type="range" id="ra" min="0.1" max="0.5" step="0.05" value="0.3"><span id="rav">0.3</span></div>
+<div class="row ctl"><label>改进器每轮变好多少 Δa</label><input type="range" id="rd" min="0" max="0.2" step="0.02" value="0.1"><span id="rdv">0.1</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 蓝线（L2 / L3，改进器不变）每轮只补剩余差距的固定比例，增益 0.18 → 0.126 → 0.088 一路变小。② 橙线（L4，改进器自己也在变好）比例 a 每轮变大，增益掉得慢得多。③ 把 Δa 拖到 0，两条线重合：没有"改进流程本身变好"，就只是普通的迭代。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),K=8;let k,A,DA,ax,g;
+function seq(a,da){const p=[0.4];let x=a;for(let i=0;i<K;i++){p.push(p[i]+x*(1-p[i]));x=Math.min(0.9,x+da)}return p}
+function reset(){A=+$('ra').value;DA=+$('rd').value;$('rav').textContent=A;$('rdv').textContent=DA;k=0;draw()}
+$('ra').oninput=$('rd').oninput=()=>{ANIM.stop();reset()};
+function draw(){clear(sv);ax=axes(sv,70,30,560,260,K,0.3,1,'轮次 k','真实成功率 p');
+  const f=seq(A,0),m=seq(A,DA);
+  poly(sv,f.slice(0,k+1).map((v,i)=>[ax.px(i),ax.py(v)]),'var(--accent)');
+  poly(sv,m.slice(0,k+1).map((v,i)=>[ax.px(i),ax.py(v)]),'var(--warm)');
+  f.slice(0,k+1).forEach((v,i)=>el('circle',{cx:ax.px(i),cy:ax.py(v),r:3.5,fill:'var(--accent)'},sv));
+  m.slice(0,k+1).forEach((v,i)=>el('circle',{cx:ax.px(i),cy:ax.py(v),r:3.5,fill:'var(--warm)'},sv));
+  txt('蓝：固定改进器（a 不变）',{x:440,y:250,fill:'var(--accent)'},sv);txt('橙：改进器每轮 a += Δa',{x:440,y:270,fill:'var(--warm)'},sv);
+  $('sk').textContent=k;$('s1').textContent=k?(f[k]-f[k-1]).toFixed(3):'–';$('s2').textContent=k?(m[k]-m[k-1]).toFixed(3):'–'}
+function next(){if(k>=K)return false;k++;draw();return true}
+setupPlayer({captureSeed:7,reset,next},600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

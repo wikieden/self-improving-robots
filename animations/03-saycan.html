@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SayCan 有用乘能做</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 3 章 · SayCan：有用 × 能做</h1>
+<p class="sub">配套讲义：<a href="../lessons/03-llm-planner.html">第 3 章 · 让大模型当规划器：有用 × 能做、闭环反馈、写程序</a> 第一步。指令"我把可乐洒了，帮我清理"；概率是编的。原文：<code>saycan-2204.01691.txt</code> L75–L78。<br>缩写：LLM = Large Language Model（大 / 语言 / 模型）。affordance（可供性）= 在当前场景下这个技能做得成的概率，由技能的价值函数给。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 380"></svg></div>
+<div class="stats"><div class="stat"><div class="l">阶段</div><div class="v" id="sp">–</div></div><div class="stat"><div class="l">选中的技能</div><div class="v" id="sc">–</div></div></div>
+<div class="row ctl"><label>"找海绵"的 affordance（海绵离得越近越大）</label><input type="range" id="af" min="0.05" max="1" step="0.05" value="0.2"><span id="afv">0.2</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 先只看语言模型：它最想"找海绵"。② 再看 affordance：海绵不在附近，做得成的概率只有 0.2。③ 两者相乘，"拿起可乐罐"赢了。④ 把滑块拖到 0.6 以上，海绵够得着了，"找海绵"又赢回来。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),SK=['找海绵','拿起可乐罐','去厨房','打开抽屉'],PL=[0.5,0.3,0.15,0.05];let ph,AF;
+const names=['语言模型 p_LLM（有用）','affordance（能做）','乘积（SayCan 的分）'];
+function reset(){AF=[+$('af').value,0.9,0.95,0.6];$('afv').textContent=AF[0];ph=0;draw()}
+$('af').oninput=()=>{ANIM.stop();reset();ph=3;draw()};
+function draw(){clear(sv);const prod=PL.map((v,i)=>v*AF[i]),best=prod.indexOf(Math.max(...prod));
+  const rows=[PL,AF,prod];
+  rows.forEach((r,j)=>{if(j>=ph)return;const y0=40+j*115;txt(names[j],{x:20,y:y0,class:'m'},sv);
+    r.forEach((v,i)=>{const x=150+i*130,h=80*v/(j==2?0.5:1);const hi=(j==0&&i==0)||(j==2&&i==best);
+      el('rect',{x,y:y0+90-h,width:70,height:h,fill:hi?'var(--warm)':'var(--accent)',opacity:0.85},sv);
+      txt(v.toFixed(j==2?3:2),{x:x+35,y:y0+86-h,'text-anchor':'middle'},sv)})});
+  SK.forEach((s,i)=>txt(s,{x:185+i*130,y:372,'text-anchor':'middle'},sv));
+  $('sp').textContent=ph?names[ph-1].split('（')[0]:'–';$('sc').textContent=ph==1?SK[0]:ph>=3?SK[best]:'–'}
+function next(){if(ph>=3)return false;ph++;draw();return true}
+setupPlayer({captureSeed:7,reset,next},900);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

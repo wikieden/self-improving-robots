@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轮询 vs 事件触发</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 5 章 · VLM 怎么知道 VLA 工具出事了：轮询 vs 事件触发</h1>
+<p class="sub">配套讲义：<a href="../lessons/05-vla-tools.html">第 5 章 · VLA 当工具，VLA 自己调工具</a> 第一步。60 秒任务、5 个子任务，第 3 个子任务在第 31 秒失败（编的）。VLAs-as-Tools 的事件触发重规划见 <code>vlas-as-tools-2605.13119.txt</code> L30、L96。<br>缩写：VLM = Vision-Language Model（视觉 / 语言 / 模型）；VLA = Vision-Language-Action（视觉 / 语言 / 动作）。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 280"></svg></div>
+<div class="stats"><div class="stat"><div class="l">时间（秒）</div><div class="v" id="st">0</div></div><div class="stat"><div class="l">轮询：VLM 调用次数</div><div class="v" id="s1">0</div></div><div class="stat"><div class="l">事件触发：调用次数</div><div class="v" id="s2">0</div></div><div class="stat"><div class="l">轮询：发现失败晚了</div><div class="v" id="s3">–</div></div></div>
+<div class="row ctl"><label>轮询间隔（秒）</label><input type="range" id="pi" min="1" max="10" step="1" value="4"><span id="piv">4</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 上面每个小点是一次 VLM 调用：轮询按固定间隔问"做完没有"，大多数时候答案是"还在做"。② 下面只在子任务结束或失败时调用（菱形），失败在 31 秒报上来，当场重规划。③ 拖大轮询间隔：调用变少，但发现失败越来越晚；拖小：发现快，调用暴增。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),EV=[12,24,31,44,56],FAIL=31;let t,P;
+const X=s=>60+s*10;
+function reset(){P=+$('pi').value;$('piv').textContent=P;t=0;draw()}
+$('pi').oninput=()=>{ANIM.stop();reset()};
+function draw(){clear(sv);
+  [['轮询',70],['事件触发',190]].forEach(([n,y])=>{txt(n,{x:10,y:y+4},sv);el('line',{x1:X(0),y1:y,x2:X(60),y2:y,stroke:'var(--line)','stroke-width':6},sv);
+    el('rect',{x:X(0),y:y-3,width:X(Math.min(t,60))-X(0),height:6,fill:'var(--teal)'},sv)});
+  el('line',{x1:X(FAIL),y1:40,x2:X(FAIL),y2:220,stroke:'var(--bad)','stroke-dasharray':'4 3'},sv);txt('第 3 个子任务失败',{x:X(FAIL)+4,y:40,fill:'var(--bad)'},sv);
+  let n1=0;for(let s=P;s<=Math.min(t,60);s+=P){n1++;el('circle',{cx:X(s),cy:70,r:4,fill:s>=FAIL&&s-P<FAIL?'var(--bad)':'var(--accent)'},sv)}
+  let n2=0;EV.forEach(s=>{if(s>t)return;n2++;el('path',{d:`M${X(s)} 180 l6 10 l-6 10 l-6 -10z`,fill:s==FAIL?'var(--bad)':'var(--warm)'},sv)});
+  for(let s=0;s<=60;s+=10)txt(s,{x:X(s),y:250,'text-anchor':'middle',class:'m'},sv);
+  const found=Math.ceil(FAIL/P)*P;
+  $('st').textContent=t;$('s1').textContent=n1;$('s2').textContent=n2;$('s3').textContent=t>=found?(found-FAIL)+' 秒':'–'}
+function next(){if(t>=60)return false;t+=2;draw();return true}
+setupPlayer({captureSeed:7,reset,next},200);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

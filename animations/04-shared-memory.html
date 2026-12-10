@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共享记忆与多机调度</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 4 章 · 大脑调度两台机器人：有没有共享记忆</h1>
+<p class="sub">配套讲义：<a href="../lessons/04-orchestrate-execute.html">第 4 章 · 编排 + 执行：快慢两层怎么分工</a> 第四步。5 个子任务各 4 / 3 / 3 / 2 / 2 秒（编的）。RoboOS 的 Real-Time Shared Memory 见 <code>roboos-2505.03673.txt</code> L32。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 330"></svg></div>
+<div class="stats"><div class="stat"><div class="l">时间（秒）</div><div class="v" id="st">0</div></div><div class="stat"><div class="l">共享记忆：完工</div><div class="v" id="s1">–</div></div><div class="stat"><div class="l">没有共享记忆：完工</div><div class="v" id="s2">–</div></div></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 上面：谁空下来谁去共享记忆里领下一个没人做的子任务，8 秒完工。② 下面：没有共享记忆，两台都以为子任务 1 没人做，各做一遍，10 秒才完工。③ 每个色块上的数字是子任务编号。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),D=[4,3,3,2,2],COL=['var(--accent)','var(--teal)','var(--purple)','var(--amber)','var(--warm)'];let t;
+function sched(list){const free=[0,0],out=[];list.forEach(([id,d])=>{const r=free[0]<=free[1]?0:1;out.push({r,id,s:free[r],d});free[r]+=d});return {out,end:Math.max(...free)}}
+const A=sched(D.map((d,i)=>[i,d])),B=sched([[0,4],[0,4],[1,3],[2,3],[3,2],[4,2]]);
+function reset(){t=0;draw()}
+function lane(o,y0,title){txt(title,{x:20,y:y0-10},sv);[0,1].forEach(r=>txt(`机器人 ${r+1}`,{x:20,y:y0+24+r*40,class:'m'},sv));
+  o.out.forEach(b=>{if(b.s>=t)return;const w=Math.min(b.d,t-b.s);el('rect',{x:110+b.s*50,y:y0+6+b.r*40,width:w*50-2,height:30,fill:COL[b.id],opacity:0.85},sv);
+    txt(`${b.id+1}`,{x:110+b.s*50+12,y:y0+26+b.r*40,fill:'#fff'},sv)})}
+function draw(){clear(sv);lane(A,40,'共享记忆：领过的子任务别人看得见');lane(B,190,'没有共享记忆：子任务 1 被做两遍');
+  for(let s=0;s<=10;s++){txt(s,{x:110+s*50,y:322,'text-anchor':'middle',class:'m'},sv);el('line',{x1:110+s*50,y1:30,x2:110+s*50,y2:305,stroke:'var(--line)','stroke-width':0.5},sv)}
+  el('line',{x1:110+t*50,y1:30,x2:110+t*50,y2:305,stroke:'var(--bad)','stroke-width':1.5},sv);
+  $('st').textContent=t;$('s1').textContent=t>=A.end?A.end+' 秒':'–';$('s2').textContent=t>=B.end?B.end+' 秒':'–'}
+function next(){if(t>=10)return false;t+=0.5;draw();return true}
+setupPlayer({captureSeed:7,reset,next},250);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>steps-to-go 变奖励</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 8 章 · steps-to-go：一个预测，两种用法</h1>
+<p class="sub">配套讲义：<a href="../lessons/08-reward-sources.html">第 8 章 · 奖励从哪来：steps-to-go、优势指示、判官</a> 第一步。d 序列 10, 8, 8, 5, 6, 2, 0 是编的。公式：<code>self-improving-efm-2509.15155.txt</code> L160 式 (2)、L172–L188 Algorithm 1。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 400"></svg></div>
+<div class="stats"><div class="stat"><div class="l">时刻 t</div><div class="v" id="st">0</div></div><div class="stat"><div class="l">本步奖励 r_t</div><div class="v" id="s1">–</div></div><div class="stat"><div class="l">奖励累计</div><div class="v" id="s2">0</div></div><div class="stat"><div class="l">成功检测</div><div class="v" id="s3">–</div></div></div>
+<div class="row ctl"><label>成功阈值（d ≤ 它就判成功、结束这一局）</label><input type="range" id="th" min="0" max="6" step="1" value="1"><span id="thv">1</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 上：模型每一步估计"还要几步"d。② 下：奖励 r_t = d_t − d_{t+1}，往目标走一步得正分，退一步（第 3→4 步 d 从 5 涨到 6）得负分。③ 奖励累计 = d_0 − d_当前，中间怎么绕都会抵消掉。④ 阈值拖高：成功检测提早触发，提前结束这一局（检测太松会把没做完的当成功）。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),D=[10,8,8,5,6,2,0];let t,TH;
+function reset(){TH=+$('th').value;$('thv').textContent=TH;t=0;draw()}
+$('th').oninput=()=>{ANIM.stop();reset()};
+function draw(){clear(sv);const ax=axes(sv,70,30,560,160,6,0,10,'','steps-to-go d');
+  el('line',{x1:70,y1:ax.py(TH),x2:630,y2:ax.py(TH),stroke:'var(--good)','stroke-dasharray':'5 4'},sv);txt('成功阈值',{x:632,y:ax.py(TH)+4,'text-anchor':'end',fill:'var(--good)'},sv);
+  poly(sv,D.slice(0,t+1).map((v,i)=>[ax.px(i),ax.py(v)]),'var(--accent)');
+  D.slice(0,t+1).forEach((v,i)=>{el('circle',{cx:ax.px(i),cy:ax.py(v),r:4,fill:'var(--accent)'},sv);txt(v,{x:ax.px(i),y:ax.py(v)-8,'text-anchor':'middle'},sv)});
+  const by=320;el('line',{x1:70,y1:by,x2:630,y2:by,stroke:'var(--muted)'},sv);txt('奖励 r_t',{x:70,y:240,class:'m'},sv);
+  for(let i=0;i<t;i++){const r=D[i]-D[i+1],x=ax.px(i+0.5);el('rect',{x:x-18,y:r>=0?by-15*r:by,width:36,height:Math.abs(15*r)||1,fill:r>=0?'var(--good)':'var(--bad)'},sv);txt(r,{x,y:r>=0?by-15*r-4:by-15*r+14,'text-anchor':'middle'},sv)}
+  for(let i=0;i<=6;i++)txt(i,{x:ax.px(i),y:by+70,'text-anchor':'middle',class:'m'},sv);
+  const hit=D.findIndex(v=>v<=TH);
+  $('st').textContent=t;$('s1').textContent=t?D[t-1]-D[t]:'–';$('s2').textContent=D[0]-D[t];$('s3').textContent=t>=hit?'第 '+hit+' 步成功':'–'}
+function next(){const hit=D.findIndex(v=>v<=TH);if(t>=6||t>=hit)return false;t++;draw();return true}
+setupPlayer({captureSeed:7,reset,next},800);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

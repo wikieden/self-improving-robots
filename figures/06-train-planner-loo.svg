@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">留一法优势：和“同组其他人”比，而不是和含自己的平均比</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">一组 4 次，奖励 1、0、0、1。留一法：赢的 +0.667、输的 −0.667；GRPO 式减组均值是 ±0.5。方向一样，幅度不同；全组一样时都为 0。</text>
+<line x1="110.0" y1="228.8" x2="730.0" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="232.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">-0.5</text>
+<line x1="110.0" y1="160.0" x2="730.0" y2="160.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="110.0" y1="91.2" x2="730.0" y2="91.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="95.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0.5</text>
+<line x1="110.0" y1="270.0" x2="730.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="110.0" y1="50.0" x2="110.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<rect x="144.1" y="68.3" width="40.3" height="91.7" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="164.2" y="63.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">+0.667</text>
+<rect x="190.6" y="91.2" width="40.3" height="68.8" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="210.8" y="86.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">+0.5</text>
+<text x="187.5" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">第 1 次：奖励 1</text>
+<rect x="299.1" y="160.0" width="40.3" height="91.7" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="319.2" y="265.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">-0.667</text>
+<rect x="345.6" y="160.0" width="40.3" height="68.8" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="365.8" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">-0.5</text>
+<text x="342.5" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">第 2 次：奖励 0</text>
+<rect x="454.1" y="160.0" width="40.3" height="91.7" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="474.2" y="265.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">-0.667</text>
+<rect x="500.6" y="160.0" width="40.3" height="68.8" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="520.8" y="242.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">-0.5</text>
+<text x="497.5" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">第 3 次：奖励 0</text>
+<rect x="609.1" y="68.3" width="40.3" height="91.7" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="629.2" y="63.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal">+0.667</text>
+<rect x="655.6" y="91.2" width="40.3" height="68.8" rx="2" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="675.8" y="86.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ea580c" text-anchor="middle" font-weight="normal">+0.5</text>
+<text x="652.5" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">第 4 次：奖励 1</text>
+<line x1="110.0" y1="160.0" x2="730.0" y2="160.0" stroke="#1f2937" stroke-width="1"/>
+<line x1="420.0" y1="68.0" x2="442.0" y2="68.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="448.0" y="72.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">留一法</text>
+<line x1="420.0" y1="86.0" x2="442.0" y2="86.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="448.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">减组均值（GRPO）</text>
+</svg>

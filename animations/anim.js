@@ -17,3 +17,11 @@ function setupPlayer(A,ms){
   reset.onclick=()=>{stop();A.reset(Date.now())};
   A.stop=stop;A.reset(CAPTURE?A.captureSeed||7:Date.now());window.ANIM=A;
 }
+// 折线图：axes(g, x0, y0, w, h, xmax, ymin, ymax, xlabel, ylabel) 返回 {px, py}
+function axes(g,x0,y0,w,h,xmax,ymin,ymax,xl,yl){
+  el('line',{x1:x0,y1:y0+h,x2:x0+w,y2:y0+h,stroke:'var(--muted)'},g);el('line',{x1:x0,y1:y0,x2:x0,y2:y0+h,stroke:'var(--muted)'},g);
+  const px=x=>x0+w*x/xmax,py=y=>y0+h-h*(y-ymin)/(ymax-ymin);
+  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4;txt(v.toFixed(2),{x:x0-6,y:py(v)+4,'text-anchor':'end',class:'m'},g);el('line',{x1:x0,y1:py(v),x2:x0+w,y2:py(v),stroke:'var(--line)','stroke-width':0.5},g)}
+  txt(xl,{x:x0+w/2,y:y0+h+30,'text-anchor':'middle',class:'m'},g);txt(yl,{x:x0,y:y0-10,class:'m'},g);
+  return {px,py}}
+function poly(g,pts,color,dash){return el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':2.5,'stroke-dasharray':dash||''},g)}

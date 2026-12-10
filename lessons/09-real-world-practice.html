@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 9 章 · 真机自练：谁来重置、练什么、怎么改 · 从工具到自我进化</title>
+<meta name="description" content="真机自练最费人的两件事是复原场景和判成败。RoboClaw 怎么让机器人自己复原？FIND 怎么&quot;哪里弱练哪里&quot;？PLD 怎么在不动大模型的情况下探测失败、再把经验蒸馏回去？">
+<link rel="canonical" href="https://wikieden.github.io/self-improving-robots/lessons/09-real-world-practice.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 9 章 · 真机自练：谁来重置、练什么、怎么改 · 从工具到自我进化">
+<meta property="og:description" content="真机自练最费人的两件事是复原场景和判成败。RoboClaw 怎么让机器人自己复原？FIND 怎么&quot;哪里弱练哪里&quot;？PLD 怎么在不动大模型的情况下探测失败、再把经验蒸馏回去？">
+<meta property="og:url" content="https://wikieden.github.io/self-improving-robots/lessons/09-real-world-practice.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/self-improving-robots/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 9 章 · 真机自练：谁来重置、练什么、怎么改 · 从工具到自我进化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/self-improving-robots/og.png">
+<meta name="twitter:title" content="第 9 章 · 真机自练：谁来重置、练什么、怎么改 · 从工具到自我进化">
+<meta name="twitter:description" content="真机自练最费人的两件事是复原场景和判成败。RoboClaw 怎么让机器人自己复原？FIND 怎么&quot;哪里弱练哪里&quot;？PLD 怎么在不动大模型的情况下探测失败、再把经验蒸馏回去？">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+:root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}}
+:root[data-theme="light"]{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}
+:root[data-theme="sepia"]{--bg:#f4ecdc;--fg:#3b3127;--mute:#7a6a58;--line:#e0d3ba;--card:#faf4e8;--acc:#9c4a26;--acc2:#3d6a8a;--code:#ebe0c9;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#8a3f22;--acc2:#2e6b4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#f0a07a;--acc2:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.layout.has-toc{grid-template-columns:250px minmax(0,1fr) 210px;max-width:1340px}
+aside.otoc{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:28px 14px 40px 16px;border-left:1px solid var(--line);font-size:13px;line-height:1.5}
+aside.otoc .h{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.08em;margin:0 0 8px}
+aside.otoc a{display:block;padding:3px 0 3px 10px;color:var(--mute);text-decoration:none;border-left:2px solid transparent;margin-left:-2px}
+aside.otoc a:hover{color:var(--acc)} aside.otoc a.on{color:var(--acc);border-left-color:var(--acc)}
+aside.otoc .sep{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:1240px){.layout.has-toc{grid-template-columns:250px minmax(0,1fr)} aside.otoc{display:none}}
+main>h1+blockquote,main>h1+.run+blockquote{border-left:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);padding:10px 0;font-size:.95em}
+nav.side a.cur{background:none;box-shadow:inset 2px 0 0 var(--acc);border-radius:0}
+
+body{font-family:var(--sans)}
+h1,h2,h3,header.top .brand{font-family:var(--serif)}
+h1{font-weight:700;letter-spacing:-.005em}
+h2{border-top:0;border-bottom:1px solid var(--line);padding:0 0 6px}
+.kick{font:600 12px/1.4 var(--sans);letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.btn{border-radius:3px}
+.btn.p{background:var(--acc);color:var(--bg)!important}
+blockquote{background:none;border-left:2px solid var(--acc);border-radius:0}
+details{border-radius:4px}
+.card{border-radius:4px}
+.tag{display:inline-block;font:500 11.5px/1.5 var(--sans);padding:0 8px;border-radius:2px;border:1px solid var(--line);color:var(--mute);margin-right:4px;vertical-align:1px}
+.tag.hot{border-color:var(--acc);color:var(--acc)} .tag.focus{border-color:var(--acc2);color:var(--acc2)}
+
+.wk-nav{background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}
+.wk-nav .wk-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.wk-nav a{color:var(--fg);text-decoration:none}
+.wk-nav a:hover{color:var(--acc)}
+.wk-nav .wk-home{font-weight:700;letter-spacing:.02em}
+.wk-nav .wk-home::before{content:"◆ ";color:var(--acc)}
+.wk-nav .wk-links{display:flex;flex-wrap:wrap;gap:2px 12px}
+.wk-nav .wk-links a.on{color:var(--acc);font-weight:600}
+.wk-nav .wk-crumbs{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 160px}
+.wk-nav .wk-crumbs a{color:var(--mute)} .wk-nav .wk-crumbs a:hover{color:var(--acc)}
+.wk-nav .wk-crumbs .sep{margin:0 5px;opacity:.6}
+.wk-gh{display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.wk-gh img{display:block;height:20px;border:0;border-radius:0;background:none}
+.wk-foot{max-width:860px;margin:32px auto 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px}
+.wk-foot .wk-q{font-weight:600;margin-right:4px}
+.wk-foot a{text-decoration:none}
+.wk-foot .wk-gh{margin-left:0}
+@media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从工具到自我进化</a><span class="sep">/</span><span>第 9 章 · 真机自练：谁来重置、练什么、怎么改</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">从工具到自我进化</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/routes/">学习路线</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">从工具到自我进化</div><a href="index.html">讲义目录</a><a href="01-rsi-levels.html"><span class="n">1</span>什么是递归自改进：四个层级和&quot;增益会不会越来越小&quot;</a><a href="02-filter-loop.html"><span class="n">2</span>最小自改进闭环：生成 → 筛选 → 训练</a><a href="03-llm-planner.html"><span class="n">3</span>让大模型当规划器：有用 × 能做、闭环反馈、写程序</a><a href="04-orchestrate-execute.html"><span class="n">4</span>编排 + 执行：快慢两层怎么分工</a><a href="05-vla-tools.html"><span class="n">5</span>VLA 当工具，VLA 自己调工具</a><a href="06-train-planner.html"><span class="n">6</span>训练规划器本身：把 coding agent 的后训练搬到机器人</a><a href="07-agentic-wam.html"><span class="n">7</span>WAM 与 Agentic WAM：把计划、想象和动作放进一个模型</a><a href="08-reward-sources.html"><span class="n">8</span>奖励从哪来：steps-to-go、优势指示、判官</a><a href="09-real-world-practice.html" class="cur"><span class="n">9</span>真机自练：谁来重置、练什么、怎么改</a><a href="10-skill-library.html"><span class="n">10</span>技能库自己长大：先玩、诊断修复、增删合并</a><a href="11-imagination-rl.html"><span class="n">11</span>在想象里练：世界模型当训练场</a><a href="12-self-improving-wm.html"><span class="n">12</span>世界模型自己变好：验证、自训、修复再拒绝</a><a href="13-risks-evidence.html"><span class="n">13</span>风险与证据：怎样才算真的&quot;自己变强了&quot;</a><a href="14-wrap-up.html"><span class="n">14</span>总复盘：一张图串起整个自改进系统</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="9">第 9 章 · 真机自练：谁来重置、练什么、怎么改</h1><div class="run"><a class="btn" href="../animations/09-find-sampling.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/self-improving-robots/blob/main/code/notebooks/ch09_real_world_practice.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch09_real_world_practice.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/self-improving-robots
+cd self-improving-robots/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch09_real_world_practice.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p>本章回答：真机自练最费人的两件事是复原场景和判成败。RoboClaw 怎么让机器人自己复原？FIND 怎么"哪里弱练哪里"？PLD 怎么在不动大模型的情况下探测失败、再把经验蒸馏回去？<br />
+讲解日期：2026-11-20 · 上一章：<a href="../lessons/08-reward-sources.html">第 8 章 奖励从哪来</a> · 下一章：<a href="../lessons/10-skill-library.html">第 10 章 技能库自己长大</a><br />
+对应原文：RoboClaw <code>papers/roboclaw-2603.11558.txt</code> L303（§3.2 EAP 自重置）、L45、L136（人工时间 −53.7%）；FIND <code>papers/find-agentic-rl-2609.32069.txt</code> L25、L30（55% → 71.9%、456 局 / 6 小时 / 30 次干预）、L226–L238（式 (10)）、L272（式 (9)）、图 2（L196–L215）；PLD <code>papers/pld-residual-rl-2511.00091.txt</code> L22、L24、L149、L294。<br />
+本章缩写：EAP = Entangled Action Pairs（纠缠 / 动作 / 对）；VLM = Vision-Language Model（视觉 / 语言 / 模型）；VLA = Vision-Language-Action（视觉 / 语言 / 动作）；PLD = Probe, Learn, Distill（探测 / 学习 / 蒸馏）；SFT = Supervised Fine-Tuning（有监督 / 微调）；RL = Reinforcement Learning（强化 / 学习）。全部缩写见 <a href="../lessons/appendix-glossary.html">附录 · 缩写与术语表</a></p>
+</blockquote>
+<h2 id="_1">讲解</h2>
+<h3 id="2026-11-20">第一步：自己复原：正向 + 逆向动作对（2026-11-20）</h3>
+<p><strong>类比：练开抽屉的人，每次练完自己把抽屉关上，下一次就能接着练。</strong></p>
+<p>RoboClaw 的 EAP（Entangled Action Pairs，§3.2，L303）：每个正向操作配一个逆向复原动作（开抽屉 ↔ 关抽屉），串成自我复原的循环，持续收集 on-policy 数据。同一个 VLM agent 既管收集、又管部署时的编排，两个阶段语义一致。长程任务成功率提高 25%，人工投入时间减少 53.7%（L45、L136）。</p>
+<p>这有一个<strong>可逆性假设</strong>：逆向动作要能成功。假设复原成功率 <span class="arithmatex">\(p_r\)</span>，每轮都要复原一次，第一次复原失败（要叫人）之前平均能跑</p>
+<div class="arithmatex">\[\frac{1}{1-p_r}\]</div>
+<p>轮（几何分布的期望）。</p>
+<table>
+<thead>
+<tr>
+<th>复原成功率 <span class="arithmatex">\(p_r\)</span></th>
+<th>平均多少轮才要人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.9</td>
+<td>10</td>
+</tr>
+<tr>
+<td>0.98</td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：把"复原"也变成一个要练的技能；复原越稳，人越省。</p>
+<h3 id="2026-11-20_1">第二步：练什么：哪里弱练哪里（2026-11-20）</h3>
+<p><strong>类比：期末复习，先翻错得最多的那一章。</strong> 但每章都偶尔翻一下，免得原来会的忘了。</p>
+<p>FIND 换了个思路：不强求复原到固定场景，而是<strong>看当前场景能练什么</strong>，再从中挑近期成功率低的（L25）。</p>
+<p>权重（式 (9)，L272）：</p>
+<div class="arithmatex">\[w_i = \max(\epsilon,\ 1 - \hat p_i)\]</div>
+<ul>
+<li><span class="arithmatex">\(\hat p_i\)</span>：读 "p hat sub i"，任务 i 的近期成功率估计。</li>
+<li><span class="arithmatex">\(\epsilon\)</span>：最低权重，保证已经很好的任务也偶尔被抽到，用来发现退步（L226–L230）。</li>
+</ul>
+<p>再把当前场景做不了的任务置 0、归一化（式 (10)）：<span class="arithmatex">\(P(\tau_i) = w_i / \sum_{j \in \mathcal F} w_j\)</span>，<span class="arithmatex">\(\mathcal F\)</span> 是当前可做的任务集合。</p>
+<p><strong>例子</strong>（论文图 2 的数字，<span class="arithmatex">\(\epsilon = 0.1\)</span>）：三个任务近期成功率 30%、60%、95%。</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重 <span class="arithmatex">\(w\)</span></td>
+<td>0.7</td>
+<td>0.4</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>选中概率</td>
+<td><strong>0.583</strong></td>
+<td>0.333</td>
+<td>0.083</td>
+</tr>
+<tr>
+<td>任务 1 当前做不了时</td>
+<td>0</td>
+<td>0.8</td>
+<td>0.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：按 1 − 成功率加权，加一个下限，再只在当前做得了的任务里挑。</p>
+<p><img alt="FIND 挑练什么：哪里弱练哪里，做不了的先不练" src="../figures/09-real-world-practice-find.png" />
+<em>图 9-1 · 按弱项挑练习的概率，以及去掉做不了的任务之后</em></p>
+<h3 id="find-2026-11-20">第三步：FIND 的闭环和账本（2026-11-20）</h3>
+<p>FIND 的一轮：VLM agent 看场景 → 挑一个可做且弱的任务 → 冻结的 π0.5 加残差 off-policy RL 执行 → VLM 用执行前后两张图判成败 → 更新权重和近期成功率（L25、图 1 L92）。</p>
+<p>一次代表性运行（L30）：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自主局数</td>
+<td>456 局 / 6 小时，约每小时 76 局</td>
+</tr>
+<tr>
+<td>人工复原</td>
+<td>30 次，约每 100 局 6.6 次</td>
+</tr>
+<tr>
+<td>人给奖励标签</td>
+<td>0（全靠 VLM 判）</td>
+</tr>
+<tr>
+<td>独立人工评估的成功率</td>
+<td>55% → 71.9%（8 个任务）</td>
+</tr>
+</tbody>
+</table>
+<p>注意最后一行：<strong>评估是人做的，训练时的打分是 VLM 做的</strong>，两者分开（第 13 章"独立评测"）。</p>
+<p><strong>一句话</strong>：场景决定能练什么、成功率决定先练什么、VLM 判成败、人只管复原和最终评估。</p>
+<h3 id="pld2026-11-20">第四步：PLD：探测、学习、蒸馏（2026-11-20）</h3>
+<p><strong>类比：老师傅（大模型）手艺稳但有几个坏习惯；派个小徒弟专门盯着他容易出错的地方，记下怎么救，最后把这些救法教回给老师傅。</strong></p>
+<p>PLD 三阶段（摘要、L22–L24）：</p>
+<ol>
+<li><strong>探测（Probe）</strong>：冻结 VLA，训一个轻量的残差策略，用 off-policy RL 在失败区域接管：最终动作 <span class="arithmatex">\(a = a_{\text{base}} + \delta\)</span>。</li>
+<li><strong>学习（Learn）</strong>：混合 rollout，先让基础策略走随机若干步、再让残差接管（L294），收集的数据贴近基础策略自己会到的状态分布，又包含恢复行为（L149）。</li>
+<li><strong>蒸馏（Distill）</strong>：把这些轨迹用普通 SFT 训回 VLA。</li>
+</ol>
+<p><strong>例子</strong>（编的）：基础动作 [0.30, 0.10]，残差网络输出 [0.5, −1.0]，缩放 0.1 → 最终动作 [0.35, 0.00]。残差被缩放得很小，所以不会把大模型的行为整个推翻。</p>
+<p>LIBERO 上约 99%、SimplerEnv 提升超过 50%、真机 Franka 和 YAM 任务 100%（摘要）。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>改了什么</th>
+<th>第 1 章层级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoboClaw</td>
+<td>复原交给机器人；策略迭代</td>
+<td>L2–L3</td>
+</tr>
+<tr>
+<td>FIND</td>
+<td>练什么交给 VLM；残差 RL</td>
+<td>L2（VLA 冻结，残差持久）</td>
+</tr>
+<tr>
+<td>PLD</td>
+<td>探测 + 蒸馏回 VLA</td>
+<td>L3（蒸馏后的 VLA 是下一轮起点）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：小残差去失败区探路，探到的救法蒸馏回大模型。</p>
+<h3 id="find">动画演示：FIND 按弱项选练习</h3>
+<p><img alt="FIND 按弱项选练习" src="../animations/09-find-sampling.gif" /></p>
+<p>可交互版：<a href="../animations/09-find-sampling.html">animations/09-find-sampling.html</a>（滑块：最低权重 ε）</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>左边起点 30% / 60% / 95%，橙柱是第二步表格里的选中概率。</li>
+<li>练着练着弱项补上来，概率自动挪向下一个弱项。</li>
+<li>右边曲线：同样局数，FIND（橙）比均匀挑（蓝）涨得快。"练一次涨多少"是编的。</li>
+</ol>
+<h2 id="_2">练习与作答记录</h2>
+<p><strong>题 1</strong>（第二步）：四个任务近期成功率 10%、50%、90%、100%，<span class="arithmatex">\(\epsilon = 0.05\)</span>。算权重和选中概率。</p>
+<p><strong>作答</strong>：（待作答）</p>
+<p><strong>题 2</strong>（第一步）：一个"倒水"任务的逆向动作是"把水倒回去"，你觉得它满足可逆性假设吗？会带来什么问题？</p>
+<p><strong>作答</strong>：（待作答）</p>
+<p><strong>题 3</strong>（第四步）：PLD 为什么要"先让基础策略走随机若干步再让残差接管"，而不是一开局就让残差接管？</p>
+<p><strong>作答</strong>：（待作答）</p>
+<h2 id="_3">口诀</h2>
+<blockquote>
+<p>开完抽屉自己关，复原也是要练的技能；<br />
+一减成功率当权重，加个下限防退步；<br />
+场景定能练什么，VLM 判成败，人管复原和终评；<br />
+小徒弟去失败区探路，救法蒸馏回老师傅。</p>
+</blockquote>
+<h2 id="_4">本章复习卡片</h2>
+<p>SI17（FIND 的任务权重 max(ε, 1 − p̂) 与归一化）、SI18（PLD 三阶段）</p>
+<h2 id="_5">附录 · 延伸阅读</h2>
+<blockquote>
+<p>留给以后深入学习用，不影响本章主线。★ 是建议先读的。</p>
+</blockquote>
+<h3 id="_6">推荐阅读</h3>
+<table>
+<thead>
+<tr>
+<th>读什么</th>
+<th>读哪里</th>
+<th>读它为了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★ FIND</td>
+<td><code>papers/find-agentic-rl-2609.32069.txt</code> §III（L226–L272）</td>
+<td>场景条件 + 成绩感知的任务选择</td>
+</tr>
+<tr>
+<td>★ PLD</td>
+<td><code>papers/pld-residual-rl-2511.00091.txt</code> §3（L149、L294）</td>
+<td>残差探测和分布对齐</td>
+</tr>
+<tr>
+<td>RoboClaw</td>
+<td><code>papers/roboclaw-2603.11558.txt</code> §3.2（L303）</td>
+<td>EAP 自重置</td>
+</tr>
+<tr>
+<td>Agentic-VLA</td>
+<td><code>papers/agentic-vla-online-2605.22896.txt</code> 摘要</td>
+<td>自适应奖励合成 + 经验记忆</td>
+</tr>
+<tr>
+<td>生成式 3D 世界 RL</td>
+<td><code>papers/sim2real-gen3d-rl-2603.18532.txt</code> 摘要</td>
+<td>不在真机练，在生成的 100 个场景里练</td>
+</tr>
+<tr>
+<td>Game On</td>
+<td><code>papers/game-on-rl-experimenter-2409.03402.txt</code> 摘要</td>
+<td>VLM 当 RL 实验员，自动出课程</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">数学原理</h3>
+<ul>
+<li><strong>几何分布的期望</strong>：每次以 <span class="arithmatex">\(1-p\)</span> 的概率"出事"，第一次出事前的平均次数是 <span class="arithmatex">\(1/(1-p)\)</span>。</li>
+<li><strong>残差策略</strong>：<span class="arithmatex">\(a = a_{\text{base}} + \alpha\,\delta(s)\)</span>，<span class="arithmatex">\(\alpha\)</span> 小时新策略离基础策略近，探索更安全。</li>
+</ul>
+<h3 id="_8">公式清单</h3>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(1/(1-p_r)\)</span></td>
+<td>复原成功率 <span class="arithmatex">\(p_r\)</span> 时，平均多少轮才要人</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(w_i = \max(\epsilon, 1-\hat p_i)\)</span></td>
+<td>FIND 权重</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P(\tau_i) = w_i / \sum_{j\in\mathcal F} w_j\)</span></td>
+<td>只在可做任务里归一化</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a = a_{\text{base}} + \alpha\delta\)</span></td>
+<td>PLD 残差动作</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
+<blockquote>
+<p>用 Python + NumPy 把讲义里讲过的数算一遍，不算练习题。代码在仓库本地 <code>self-improving-robots/solutions/chapter-code/ch09_real_world_practice.py</code>，配套测试 <code>tests/test_ch08_14.py</code>，notebook 在 <code>notebooks/ch09_real_world_practice.ipynb</code>。Mac 上直接能跑，不需要 GPU：</p>
+<p><code>bash  
+cd self-improving-robots/solutions/chapter-code  
+uv run python ch09_real_world_practice.py  
+uv run pytest tests/test_ch08_14.py</code></p>
+</blockquote>
+<p><strong>讲义 ↔ 代码</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>讲义</th>
+<th>公式</th>
+<th>写法</th>
+<th>跑出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一步 复原</td>
+<td><span class="arithmatex">\(1/(1-0.9)\)</span></td>
+<td><code>expected_cycles_before_help(0.9)</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>第二步 权重</td>
+<td><span class="arithmatex">\(\max(0.1, 1-\hat p)\)</span></td>
+<td><code>find_weights([0.3, 0.6, 0.95], 0.1)</code></td>
+<td>[0.7, 0.4, 0.1]</td>
+</tr>
+<tr>
+<td>第二步 概率</td>
+<td>归一化</td>
+<td><code>find_probs(..., ones, 0.1)</code></td>
+<td>[0.583, 0.333, 0.083]</td>
+</tr>
+<tr>
+<td>第二步 不可做</td>
+<td>置 0</td>
+<td><code>find_probs(..., [0, 1, 1], 0.1)</code></td>
+<td>[0, 0.8, 0.2]</td>
+</tr>
+<tr>
+<td>第四步 残差</td>
+<td><span class="arithmatex">\(a + 0.1\delta\)</span></td>
+<td><code>residual_action([0.3, 0.1], [0.5, -1], 0.1)</code></td>
+<td>[0.35, 0.0]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键几行</strong>：</p>
+<pre><code class="language-python">return np.maximum(eps, 1 - success)              # 式 (9)
+w = find_weights(success, eps) * feasible         # 式 (10)：做不了的置 0
+return w / w.sum()
+</code></pre>
+<p><strong>代码里才看得到的 1 件事</strong>：</p>
+<ul>
+<li><code>feasible</code> 是 0 / 1 向量，乘上去就是"mask 掉不可做的任务"；全部不可做时会除以 0，真实系统要先检查。</li>
+</ul>
+<p><strong>自己改一改</strong>（不影响练习答案）：</p>
+<ul>
+<li>把 ε 改成 0，看成功率 100% 的任务会不会再被抽到。</li>
+<li>写一个 50 步的小模拟：每练一次任务 i，<span class="arithmatex">\(\hat p_i\)</span> 往 1 靠近 5%，比较 FIND 和均匀挑。</li>
+</ul><nav class="pager"><a href="08-reward-sources.html">← 第 8 章 · 奖励从哪来：steps-to-go、优势指示、判官</a><a href="10-skill-library.html">第 10 章 · 技能库自己长大：先玩、诊断修复、增删合并 →</a></nav>
+</main><aside class="otoc" aria-label="本页目录"><div class="h">本页</div><a href="#_1">讲解</a><a href="#_2">练习与作答记录</a><a href="#_3">口诀</a><a href="#_4">本章复习卡片</a><a href="#_5">附录 · 延伸阅读</a><div class="sep"><div class="h">在图谱里</div><a href="https://wikieden.github.io/ai-books/graph/#c:rsi:09-real-world-practice">本章的概念和跨书链接 →</a><a href="https://wikieden.github.io/ai-books/routes/">它在哪条学习路线上 →</a></div></aside></div>
+<div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/self-improving-robots">github.com/wikieden/self-improving-robots</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script><script>(function(){var t=document.querySelector("aside.otoc");if(!t||!("IntersectionObserver" in window))return;
+var as=[].slice.call(t.querySelectorAll('a[href^="#"]')),m={};as.forEach(function(a){m[decodeURIComponent(a.hash.slice(1))]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&m[e.target.id]){as.forEach(function(a){a.classList.remove("on")});m[e.target.id].classList.add("on")}})},{rootMargin:"0px 0px -70% 0px"});
+document.querySelectorAll("main h2[id]").forEach(function(h){io.observe(h)})})();</script>
+</body></html>

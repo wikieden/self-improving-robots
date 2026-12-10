@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIND 按弱项选练习</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 9 章 · FIND：哪里弱练哪里</h1>
+<p class="sub">配套讲义：<a href="../lessons/09-real-world-practice.html">第 9 章 · 真机自练：谁来重置、练什么、怎么改</a> 第二步。权重 w = max(ε, 1 − 近期成功率)，再在当前场景可做的任务里归一化（<code>find-agentic-rl-2609.32069.txt</code> L272 式 (9)、L236–L238 式 (10)）。"练一次涨多少"是编的：每练一次，那个任务的成功率往 1 靠近 6%。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 380"></svg></div>
+<div class="stats"><div class="stat"><div class="l">已练局数</div><div class="v" id="sn">0</div></div><div class="stat"><div class="l">FIND：平均成功率</div><div class="v" id="s1">–</div></div><div class="stat"><div class="l">均匀挑：平均成功率</div><div class="v" id="s2">–</div></div></div>
+<div class="row ctl"><label>最低权重 ε</label><input type="range" id="ep" min="0.02" max="0.5" step="0.02" value="0.1"><span id="epv">0.1</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 换一组随机数</button></div>
+<p class="note">看点：① 三个任务起点 30% / 60% / 95%（论文图 2 的例子），FIND 的选中概率 0.58 / 0.33 / 0.08。② 练着练着，弱的任务成功率上来，权重下降，概率自动挪向下一个弱项。③ ε 保证已经很好的任务也偶尔被抽到，用来发现退步。④ 右边曲线：同样局数，FIND（橙）的平均成功率比均匀挑（蓝）涨得快。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),N=40;let n,EP,sf,su,hf,hu;
+const W=s=>s.map(v=>Math.max(EP,1-v)),P=s=>{const w=W(s),z=w.reduce((a,b)=>a+b);return w.map(v=>v/z)};
+const avg=s=>s.reduce((a,b)=>a+b)/s.length;
+function pick(p){let r=rnd(),i=0;while(i<p.length-1&&(r-=p[i])>0)i++;return i}
+function reset(sd){seed(sd);EP=+$('ep').value;$('epv').textContent=EP;n=0;sf=[0.3,0.6,0.95];su=sf.slice();hf=[avg(sf)];hu=[avg(su)];draw()}
+$('ep').oninput=()=>{ANIM.stop();reset(Date.now())};
+function draw(){clear(sv);const p=P(sf);txt('FIND 的三个任务',{x:20,y:24,class:'m'},sv);
+  ['任务 1','任务 2','任务 3'].forEach((nm,i)=>{const x=40+i*95;
+    el('rect',{x,y:180-140*sf[i],width:36,height:140*sf[i],fill:'var(--teal)'},sv);el('rect',{x:x+40,y:180-140*p[i],width:36,height:140*p[i],fill:'var(--warm)'},sv);
+    txt((100*sf[i]).toFixed(0)+'%',{x:x+18,y:176-140*sf[i],'text-anchor':'middle'},sv);txt(p[i].toFixed(2),{x:x+58,y:176-140*p[i],'text-anchor':'middle'},sv);txt(nm,{x:x+38,y:200,'text-anchor':'middle',class:'m'},sv)});
+  txt('绿 = 近期成功率，橙 = 选中概率',{x:40,y:224,class:'m'},sv);
+  const ax=axes(sv,360,30,290,260,N,0.5,1,'已练局数','三个任务平均成功率');
+  poly(sv,hf.map((v,i)=>[ax.px(i),ax.py(v)]),'var(--warm)');poly(sv,hu.map((v,i)=>[ax.px(i),ax.py(v)]),'var(--accent)');
+  $('sn').textContent=n;$('s1').textContent=avg(sf).toFixed(3);$('s2').textContent=avg(su).toFixed(3)}
+function next(){if(n>=N)return false;const i=pick(P(sf));sf[i]+=0.06*(1-sf[i]);const j=Math.floor(rnd()*3);su[j]+=0.06*(1-su[j]);n++;hf.push(avg(sf));hu.push(avg(su));draw();return true}
+setupPlayer({captureSeed:3,reset,next},250);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

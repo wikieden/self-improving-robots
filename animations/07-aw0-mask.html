@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AW-0 块因果注意力与三种去噪</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 7 章 · AW-0：C → V → A 的块因果 mask 和一起去噪</h1>
+<p class="sub">配套讲义：<a href="../lessons/07-agentic-wam.html">第 7 章 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型</a> 第二、三步。token 个数是编的小数字（C 代码 4、V 视频 6、A 动作 3）。<br>缩写：AW-0 = Agentic World action model 第 0 版；C / V / A = Code / Video / Action（代码 / 视频 / 动作）专家。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 380"></svg></div>
+<div class="stats"><div class="stat"><div class="l">去噪步</div><div class="v" id="st">0 / 4</div></div><div class="stat"><div class="l">已揭开的代码 token</div><div class="v" id="s1">0 / 4</div></div><div class="stat"><div class="l">视频 / 动作噪声比例</div><div class="v" id="s2">1.00</div></div></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 左边 mask：行是"谁在看"，列是"被看的"。代码只看代码；视频能看代码和视频；动作三块都能看。② 右边：每一步去噪，代码揭开一个 token（masked 离散扩散），视频和动作的噪声按 flow matching 线性减少。③ 因为视频和动作在注意力里看得到正在成形的代码，计划从第一步起就在给想象和动作当条件。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),SZ=[4,6,3],NM=['C','V','A'],CL=['var(--purple)','var(--accent)','var(--warm)'],STEPS=4,CODE=['grab(','cup,','left)','lift()'];let s;
+function reset(){s=0;draw()}
+function draw(){clear(sv);const n=13,c=20,x0=50,y0=40;let st=[0,4,10];
+  for(let r=0;r<n;r++)for(let q=0;q<n;q++){const br=r<4?0:r<10?1:2,bq=q<4?0:q<10?1:2;const ok=bq<=br;
+    el('rect',{x:x0+q*c,y:y0+r*c,width:c-1,height:c-1,fill:ok?CL[br]:'var(--bg)',opacity:ok?0.75:1,stroke:'var(--line)','stroke-width':0.4},sv)}
+  NM.forEach((m,i)=>{txt(m,{x:x0-14,y:y0+(st[i]+SZ[i]/2)*c+4},sv);txt(m,{x:x0+(st[i]+SZ[i]/2)*c-4,y:y0-8},sv)});
+  txt('行看列：涂色 = 能看',{x:x0,y:y0+n*c+24,class:'m'},sv);
+  const X=360;txt('代码画布（masked 离散扩散）',{x:X,y:60,class:'m'},sv);
+  CODE.forEach((w,i)=>{const on=i<s;el('rect',{x:X+i*72,y:70,width:66,height:30,fill:on?'var(--purple)':'var(--card)',stroke:'var(--line)'},sv);txt(on?w:'[MASK]',{x:X+i*72+33,y:90,'text-anchor':'middle',fill:on?'#fff':'var(--muted)'},sv)});
+  const noise=1-s/STEPS;[['视频潜变量（flow matching）',150,1],['动作块（flow matching）',250,2]].forEach(([t,y,j])=>{txt(t,{x:X,y:y-10,class:'m'},sv);
+    el('rect',{x:X,y,width:280,height:28,fill:'var(--card)'},sv);el('rect',{x:X,y,width:280*(1-noise),height:28,fill:CL[j]},sv);txt(`噪声 ${noise.toFixed(2)}`,{x:X+280,y:y-10,'text-anchor':'end',class:'m'},sv)});
+  $('st').textContent=s+' / 4';$('s1').textContent=s+' / 4';$('s2').textContent=noise.toFixed(2)}
+function next(){if(s>=STEPS)return false;s++;draw();return true}
+setupPlayer({captureSeed:7,reset,next},900);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

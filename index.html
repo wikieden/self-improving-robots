@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RSI 与 WAM/VLA</title>
-<meta name="description" content="机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<title>从工具到自我进化</title>
+<meta name="description" content="机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <link rel="canonical" href="https://wikieden.github.io/self-improving-robots/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="wikieden">
-<meta property="og:title" content="RSI 与 WAM/VLA">
-<meta property="og:description" content="机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<meta property="og:title" content="从工具到自我进化">
+<meta property="og:description" content="机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <meta property="og:url" content="https://wikieden.github.io/self-improving-robots/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://wikieden.github.io/self-improving-robots/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RSI 与 WAM/VLA">
+<meta property="og:image:alt" content="从工具到自我进化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wikieden.github.io/self-improving-robots/og.png">
-<meta name="twitter:title" content="RSI 与 WAM/VLA">
-<meta name="twitter:description" content="机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<meta name="twitter:title" content="从工具到自我进化">
+<meta name="twitter:description" content="机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -117,9 +117,9 @@ details{border-radius:4px}
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
-<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><span>RSI 与 WAM/VLA</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><span>从工具到自我进化</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
 <header class="top"><div class="in">
-<a class="brand" href="index.html">RSI 与 WAM/VLA</a>
+<a class="brand" href="index.html">从工具到自我进化</a>
 <a href="lessons/index.html">讲义目录</a>
 <a href="animations/index.html">动画</a>
 <a href="review.html">复习卡片</a>
@@ -130,22 +130,22 @@ details{border-radius:4px}
 <span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
 </div></header>
 <main>
-<h1>RSI 与 WAM/VLA</h1>
-<p class="lead">机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。</p>
+<h1>从工具到自我进化</h1>
+<p class="lead">机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。</p>
 <p>前置：<a href="https://wikieden.github.io/vla-from-scratch/">《VLA 从零到 π0》</a>、<a href="https://wikieden.github.io/world-models-wam/">《世界模型与 WAM 流派》</a>、<a href="https://wikieden.github.io/rl-from-scratch/">《从零学强化学习》</a>。</p>
 <p>每章的结构：本章回答的问题 → 讲解（白话类比 → 公式 → 例子）→ 练习与作答记录 → 口诀 → 复习卡片 → 延伸阅读。</p>
-<p><a class="btn" href="lessons/01-self-improvement-loop.html">从第 1 章开始</a><a class="btn" href="lessons/index.html">讲义目录</a><a class="btn" href="animations/index.html">全部动画</a><a class="btn" href="review.html">复习卡片</a></p>
+<p><a class="btn" href="lessons/01-rsi-levels.html">从第 1 章开始</a><a class="btn" href="lessons/index.html">讲义目录</a><a class="btn" href="animations/index.html">全部动画</a><a class="btn" href="review.html">复习卡片</a></p>
 <h2>怎么看</h2>
 <ul>
 <li><b>讲义</b>：每章正文里嵌着 GIF 动画，打开就能播放。</li>
 <li><b>可交互动画</b>：章节标题下的"打开本章可交互动画"，或点下面的卡片进入讲义后再打开。按钮：▶ 播放自动演示，→ 单步自己控制节奏，↺ 从头开始；有滑块的可以拖动参数。</li>
 <li><b>复习卡片</b>：先看问题自己答，再点开折叠的答案核对。</li>
-
+<li><b>跑代码</b>：章节标题下点"在 Colab 运行本章代码"，浏览器里直接跑；也可以下载 notebook 在本地 Jupyter / VS Code 运行。</li>
 <li><b>章节栏与阅读设置</b>：章节页左侧是全书章节列表（窄屏点"☰ 章节"）；右上角 A− / A+ 调字号，下拉框换主题色，设置在所有书之间通用。</li>
 <li><b>查词</b>：缩写和专业词先查本书"缩写表"，跨书的查<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇表</a>。</li>
 </ul>
 <h2>全部章节</h2>
-<div class="grid"><a class="card" href="lessons/01-self-improvement-loop.html"><img loading="lazy" src="animations/01-self-improvement-loop.gif" alt=""><span class="no">第 1 章</span><span class="t">全景：RL 怎样让 VLA / WAM 自己变强</span></a></div>
+<div class="grid"><a class="card" href="lessons/01-rsi-levels.html"><img loading="lazy" src="animations/01-rsi-levels.gif" alt=""><span class="no">第 1 章</span><span class="t">什么是递归自改进：四个层级和&quot;增益会不会越来越小&quot;</span></a><a class="card" href="lessons/02-filter-loop.html"><img loading="lazy" src="animations/02-filter-loop.gif" alt=""><span class="no">第 2 章</span><span class="t">最小自改进闭环：生成 → 筛选 → 训练</span></a><a class="card" href="lessons/03-llm-planner.html"><img loading="lazy" src="animations/03-saycan.gif" alt=""><span class="no">第 3 章</span><span class="t">让大模型当规划器：有用 × 能做、闭环反馈、写程序</span></a><a class="card" href="lessons/04-orchestrate-execute.html"><img loading="lazy" src="animations/04-shared-memory.gif" alt=""><span class="no">第 4 章</span><span class="t">编排 + 执行：快慢两层怎么分工</span></a><a class="card" href="lessons/05-vla-tools.html"><img loading="lazy" src="animations/05-event-trigger.gif" alt=""><span class="no">第 5 章</span><span class="t">VLA 当工具，VLA 自己调工具</span></a><a class="card" href="lessons/06-train-planner.html"><img loading="lazy" src="animations/06-loo-groups.gif" alt=""><span class="no">第 6 章</span><span class="t">训练规划器本身：把 coding agent 的后训练搬到机器人</span></a><a class="card" href="lessons/07-agentic-wam.html"><img loading="lazy" src="animations/07-aw0-mask.gif" alt=""><span class="no">第 7 章</span><span class="t">WAM 与 Agentic WAM：把计划、想象和动作放进一个模型</span></a><a class="card" href="lessons/08-reward-sources.html"><img loading="lazy" src="animations/08-steps-to-go.gif" alt=""><span class="no">第 8 章</span><span class="t">奖励从哪来：steps-to-go、优势指示、判官</span></a><a class="card" href="lessons/09-real-world-practice.html"><img loading="lazy" src="animations/09-find-sampling.gif" alt=""><span class="no">第 9 章</span><span class="t">真机自练：谁来重置、练什么、怎么改</span></a><a class="card" href="lessons/10-skill-library.html"><img loading="lazy" src="animations/10-skill-library.gif" alt=""><span class="no">第 10 章</span><span class="t">技能库自己长大：先玩、诊断修复、增删合并</span></a><a class="card" href="lessons/11-imagination-rl.html"><img loading="lazy" src="animations/11-imagination-exploit.gif" alt=""><span class="no">第 11 章</span><span class="t">在想象里练：世界模型当训练场</span></a><a class="card" href="lessons/12-self-improving-wm.html"><img loading="lazy" src="animations/12-evo-wam-filter.gif" alt=""><span class="no">第 12 章</span><span class="t">世界模型自己变好：验证、自训、修复再拒绝</span></a><a class="card" href="lessons/13-risks-evidence.html"><img loading="lazy" src="animations/13-goodhart.gif" alt=""><span class="no">第 13 章</span><span class="t">风险与证据：怎样才算真的&quot;自己变强了&quot;</span></a><a class="card" href="lessons/14-wrap-up.html"><img loading="lazy" src="animations/14-full-loop.gif" alt=""><span class="no">第 14 章</span><span class="t">总复盘：一张图串起整个自改进系统</span></a></div>
 
 </main>
 <div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>

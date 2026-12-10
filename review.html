@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>agentic-vla-wam-rsi · 复习卡片 · RSI 与 WAM/VLA</title>
-<meta name="description" content="agentic-vla-wam-rsi · 复习卡片 · 《RSI 与 WAM/VLA》：机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<title>self-improving-robots · 复习卡片 · 从工具到自我进化</title>
+<meta name="description" content="self-improving-robots · 复习卡片 · 《从工具到自我进化》：机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <link rel="canonical" href="https://wikieden.github.io/self-improving-robots/review.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="wikieden">
-<meta property="og:title" content="agentic-vla-wam-rsi · 复习卡片 · RSI 与 WAM/VLA">
-<meta property="og:description" content="agentic-vla-wam-rsi · 复习卡片 · 《RSI 与 WAM/VLA》：机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<meta property="og:title" content="self-improving-robots · 复习卡片 · 从工具到自我进化">
+<meta property="og:description" content="self-improving-robots · 复习卡片 · 《从工具到自我进化》：机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <meta property="og:url" content="https://wikieden.github.io/self-improving-robots/review.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://wikieden.github.io/self-improving-robots/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="agentic-vla-wam-rsi · 复习卡片 · RSI 与 WAM/VLA">
+<meta property="og:image:alt" content="self-improving-robots · 复习卡片 · 从工具到自我进化">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wikieden.github.io/self-improving-robots/og.png">
-<meta name="twitter:title" content="agentic-vla-wam-rsi · 复习卡片 · RSI 与 WAM/VLA">
-<meta name="twitter:description" content="agentic-vla-wam-rsi · 复习卡片 · 《RSI 与 WAM/VLA》：机器人能不能自己变强？从「生成经验 → 打分筛选 → 更新自己」这个闭环讲起：VLA 为什么需要强化学习、奖励从哪来、怎样在 WAM 的想象里练、Agentic 怎样替人管闭环，以及递归自改进（RSI）的四个层级。连载中，计划 14 章，已写 1 章，每章配动画。">
+<meta name="twitter:title" content="self-improving-robots · 复习卡片 · 从工具到自我进化">
+<meta name="twitter:description" content="self-improving-robots · 复习卡片 · 《从工具到自我进化》：机器人能不能自己变强？从递归自改进（RSI）的四个层级和「生成 → 筛选 → 训练」最小闭环讲起：大模型当规划器、和 VLA 分工、训练规划器本身、Agentic WAM；再拆开闭环的每一环：奖励从哪来、真机自练、技能库自己长大、在想象里练、世界模型自己变好，最后讲怎样才算真的变强。共 14 章，每章配动画。">
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -117,9 +117,9 @@ details{border-radius:4px}
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 </head><body>
-<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="index.html">RSI 与 WAM/VLA</a><span class="sep">/</span><span>agentic-vla-wam-rsi · 复习卡片</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="index.html">从工具到自我进化</a><span class="sep">/</span><span>self-improving-robots · 复习卡片</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
 <header class="top"><div class="in">
-<a class="brand" href="index.html">RSI 与 WAM/VLA</a>
+<a class="brand" href="index.html">从工具到自我进化</a>
 <a href="lessons/index.html">讲义目录</a>
 <a href="animations/index.html">动画</a>
 <a href="review.html">复习卡片</a>
@@ -130,8 +130,8 @@ details{border-radius:4px}
 <span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
 </div></header>
 <main>
-<h1 id="agentic-vla-wam-rsi">agentic-vla-wam-rsi · 复习卡片</h1>
-<p>讲解中卡住、追问、答错的地方，以及必须记住的公式和符号，都会自动追加到这里。每张卡片的"来源"链接到 <a href="lessons/index.html">lessons/</a> 里对应的讲义章节，忘了就回去重读那一章。卡片编号 AR01 起。</p>
+<h1 id="self-improving-robots">self-improving-robots · 复习卡片</h1>
+<p>讲解中卡住、追问、答错的地方，以及必须记住的公式和符号，都会自动追加到这里。每张卡片的"来源"链接到 <a href="lessons/index.html">lessons/</a> 里对应的讲义章节，忘了就回去重读那一章。卡片编号 SI01 起（SI = Self-Improving）。</p>
 <h2 id="_1">怎么用</h2>
 <ol>
 <li>先只看<strong>问题</strong>，自己说出或写出答案；</li>
@@ -141,106 +141,210 @@ details{border-radius:4px}
 <p><strong>复习间隔</strong>（按答对的次数）：第 1 次 → 隔 1 天 → 隔 3 天 → 隔 7 天 → 隔 14 天 → 隔 30 天。连续答对 5 次的卡片移到文末"已掌握"。</p>
 <p>想复习时说一声"复习"，我会挑到期的卡片来考你。</p>
 <hr />
-<h2 id="_2">闭环与奖励</h2>
-<h3 id="ar01-agenticwamrsi">AR01 · 读一篇"机器人自改进"论文时，先问哪三个问题？三个词 Agentic、WAM、RSI 各管闭环的哪一部分？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<h2 id="12">一、什么是自改进（第 1–2 章）</h2>
+<h3 id="si01">SI01 · 递归自改进的四个层级是什么？判一篇论文时按什么顺序问？</h3>
+<p>来源：<a href="lessons/01-rsi-levels.html">第 1 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>闭环：<span class="arithmatex">\(\theta_{k+1} = \mathrm{Update}(\theta_k, \mathrm{Filter}(\mathrm{Generate}(\theta_k)))\)</span>，即生成 → 打分 → 更新。</p>
-<p>三问：经验从哪来（真机 / 仿真 / 想象）；分数从哪来（0/1、进度、价值、VLM 判官）；被更新的是什么（VLA 权重、残差、规划器、技能库、世界模型）。</p>
-<p>Agentic 管"谁来驱动闭环"（选练什么、重置、判成败）；WAM 管"在想象里跑闭环"；RSI 问"闭环能不能一轮比一轮强"。</p>
-<p>口诀：生成打分再更新，经验分数改了谁。</p>
+<p>L1 episode 内纠正（这一局看反馈重试）→ L2 持久改进（下一局还记得：权重或技能库变了）→ L3 版本继承（改进后的模型当下一轮起点、再产出数据）→ L4 改进流程本身（被改的是"产生改进的方法"）。</p>
+<p><strong>从高往低问</strong>：改的是流程吗？是下一轮起点吗？下次还记得吗？这一局改了吗？第一个"是"就是层级。执行上自主 ≠ 改进上自主；只有技能库是 L2。</p>
+<p>口诀：从高往低问四层：改流程、当起点、下次记、这局改。</p>
 </details>
-<h3 id="ar02-vla-00250">AR02 · VLA 只靠模仿学习，为什么学不会纠错？每步偏离概率 0.02、50 步，至少偏离一次的概率是多少？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第二步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si02-a">SI02 · 每轮补上剩余差距的比例 a 固定时，增益为什么越来越小？</h3>
+<p>来源：<a href="lessons/01-rsi-levels.html">第 1 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>暴露偏差：示范只覆盖专家走过的状态。机器人一旦偏离，就到了示范里没有的状态，不会纠正，误差越积越大（RISE 引言 L84–L89）。</p>
-<p>整条不偏的概率是 <span class="arithmatex">\((1-q)^T = 0.98^{50} \approx 0.364\)</span>，所以至少偏一次约 63.6%。</p>
-<p>真机 RL 的四个难点：贵、要人重置、要人判成败、有安全风险。</p>
-<p>口诀：模仿不会自纠错。</p>
+<p><span class="arithmatex">\(p_{k+1} = p_k + a(1-p_k)\)</span>，剩余差距每轮乘 <span class="arithmatex">\(1-a\)</span>，增益 <span class="arithmatex">\(\Delta_k = a(1-a)^k(1-p_0)\)</span> 几何缩小。例：<span class="arithmatex">\(p_0 = 0.4\)</span>、<span class="arithmatex">\(a = 0.3\)</span>，增益 0.18 → 0.126 → 0.088。改进器自己也变好（<span class="arithmatex">\(a\)</span> 增大，L4）时增益缩得慢：0.18 → 0.168 → 0.126。</p>
+<p>口诀：固定改进器，增益每轮打折扣。</p>
 </details>
-<h3 id="ar03-rl-r_t-go_t-go_t1-g">AR03 · 机器人 RL 的奖励有哪四种来源？进度奖励 <span class="arithmatex">\(r_t = g(o_t) - g(o_{t+1})\)</span> 里 <span class="arithmatex">\(g\)</span> 是什么？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第三步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si03-bc">SI03 · 过滤式 BC（只留成功样本再模仿）一轮后的新成功率是多少？为什么不会降？</h3>
+<p>来源：<a href="lessons/02-filter-loop.html">第 2 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>四种：0/1 结果奖励（SimpleVLA-RL）；steps-to-go 步数预测（Self-Improving EFM，同时当稠密奖励和成功检测器）；价值模型 + 优势（π*0.6 RECAP）；混合稠密奖励（IG-RFT，轨迹级 + 子任务级）。</p>
-<p><span class="arithmatex">\(g(o_t)\)</span> 是模型在观察 <span class="arithmatex">\(o_t\)</span> 上预测的"离完成还差几步"。例：<span class="arithmatex">\(g\)</span> = 10, 8, 8, 5 → <span class="arithmatex">\(r\)</span> = 2, 0, 3（示意形式，第 8 章核对原文）。</p>
-<p>优势 <span class="arithmatex">\(A = Q - V\)</span>：比平常好多少。</p>
-<p>口诀：稀疏奖励变稠密。</p>
+<p>筛选器准、完美拟合时新策略 <span class="arithmatex">\(\pi'_i = \pi_i s_i / \sum_j \pi_j s_j\)</span>，新成功率 <span class="arithmatex">\(= \mathbb E_\pi[s^2] / \mathbb E_\pi[s] \ge \mathbb E_\pi[s]\)</span>（方差非负）。例：<span class="arithmatex">\(s = [0.2, 0.5, 0.9, 0.1]\)</span>、<span class="arithmatex">\(\pi = [0.4, 0.3, 0.2, 0.1]\)</span>：0.42 → 0.605。</p>
+<p>口诀：留对的平均，E 平方比 E，只升不降。</p>
 </details>
-<h2 id="_3">优化方式</h2>
-<h3 id="ar04-awr-a-1-0-1beta-1">AR04 · 写出 AWR 的样本权重公式；<span class="arithmatex">\(A = +1, 0, -1\)</span>、<span class="arithmatex">\(\beta = 1\)</span> 时权重各是多少？"优势条件"又是怎么做的？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第四步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si04">SI04 · 带噪的筛选器和"有漏洞"的筛选器，对闭环的影响有什么不同？</h3>
+<p>来源：<a href="lessons/02-filter-loop.html">第 2 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p><span class="arithmatex">\(w = \exp(A/\beta)\)</span>，<span class="arithmatex">\(\beta\)</span> 是温度。权重是 2.718、1、0.368，好样本的权重是差样本的 7.4 倍。</p>
-<p>优势条件（RECAP、RISE）：训练时把 <span class="arithmatex">\(I = \mathbb{1}[A &gt; 0]\)</span> 当作输入条件，推理时固定 <span class="arithmatex">\(I = 1\)</span>，只生成"比平常好"的动作。</p>
-<p>两者都是"保留监督学习的训练方式，只把优势当权重或条件"。</p>
-<p>口诀：梯度变加权。</p>
+<p>带噪（失败以固定比例被误留，<span class="arithmatex">\(q = s + f(1-s)\)</span>）：<span class="arithmatex">\(q\)</span> 仍随 <span class="arithmatex">\(s\)</span> 单调，只是涨得慢（0.42 → 0.795 vs 0.870，五轮）。有漏洞（某个差动作被判成功的概率很高）：<span class="arithmatex">\(q\)</span> 和 <span class="arithmatex">\(s\)</span> 的顺序乱了，策略偏向那个动作，真实成功率先涨后跌（0.42 → 0.585 → 0.579）。这就是奖励黑客的最小版本。</p>
+<p>口诀：带噪只拖慢，带偏就学歪。</p>
 </details>
-<h3 id="ar05-pld">AR05 · PLD 的三个阶段各做什么？为什么叫"大模型稳着学，小模块去探路"？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第四步 · 加入 2026-11-20 · 复习记录：</p>
+<h2 id="36">二、规划与执行（第 3–6 章）</h2>
+<h3 id="si05-saycan">SI05 · SayCan 怎么给每个技能打分？两项各管什么？</h3>
+<p>来源：<a href="lessons/03-llm-planner.html">第 3 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>PLD = Probe, Learn, Distill（探测 / 学习 / 蒸馏），<code>pld-residual-rl</code> L20–L28：
-1. 冻结 VLA，用 off-policy RL 训练小残差 <span class="arithmatex">\(a = a_{\text{base}} + a_{\text{res}}\)</span>，在基础策略会失败的地方接管（探测失败区）；
-2. 收集数据时让残差介入偏向基础策略常去的状态（分布对齐），录下纠正行为；
-3. 用 SFT 把这些数据蒸馏回大模型。LIBERO 上约 99%。</p>
-<p>探索交给小模块，大模型只吸收筛过的数据，训练稳定，不洗掉预训练学到的能力。FIND 也用"冻结 π0.5 + 残差 RL"。</p>
-<p>口诀：大模型稳小模块探。</p>
+<p>分数 <span class="arithmatex">\(= p_{\text{LLM}}(\ell \mid \text{指令}) \times p_{\text{afford}}(\ell \mid \text{状态})\)</span>。LLM 管"对完成指令有没有用"，affordance（技能的价值函数）管"现在做不做得成"。例：找海绵 0.5 × 0.2 = 0.1，拿可乐罐 0.3 × 0.9 = 0.27，选后者。</p>
+<p>口诀：有用乘能做，常识落到眼前。</p>
 </details>
-<h2 id="wam-agentic">WAM 与 Agentic</h2>
-<h3 id="ar06-motus2-wam-rl">AR06 · Motus2 说 WAM 一套权重暴露哪三个接口？各对应 RL 里的什么角色？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第五步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si06-3-07-3">SI06 · 3 步任务每步成功 0.7，开环和"每步最多试 3 次"的闭环成功率各是多少？</h3>
+<p>来源：<a href="lessons/03-llm-planner.html">第 3 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>策略（world–action model，提出候选动作块）→ actor；模拟器（action-conditioned world model，预测视觉后果）→ 环境模型；评估器（value model，给预测结果打分）→ critic / 奖励。三者串起来就是 model-based RL 回路（<code>motus2</code> L25–L27）。</p>
-<p>代表：RISE = 可控动力学 + 进度价值模型，在想象里算优势。</p>
-<p>口诀：想象里练。</p>
+<p>开环 <span class="arithmatex">\(0.7^3 = 0.343\)</span>。闭环（成功检测准确）单步 <span class="arithmatex">\(1-0.3^3 = 0.973\)</span>，整体 <span class="arithmatex">\(0.973^3 = 0.921\)</span>。闭环的价值在于失败能被看到，这是 L1（Inner Monologue）。</p>
+<p>口诀：边做边尝，失败看得见才能重试。</p>
 </details>
-<h3 id="ar07-wavevo-wamr2-wammerl">AR07 · 在世界模型里练，策略会怎样"钻想象的空子"？WAV、EVO-WAM、R²-WAM、MERL 各用什么办法防？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第五步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si07">SI07 · 长任务失败时，为什么通常先改执行层而不是规划层？</h3>
+<p>来源：<a href="lessons/04-orchestrate-execute.html">第 4 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>想象出的画面看起来像成功，但不一定忠实反映输入的动作；策略会专挑世界模型预测错的地方得高分。</p>
-<ul>
-<li>WAV：拆成"状态合理吗 + 动作能到达吗"两件事分别验证，靠两种不对称（无动作视频多；动作相关特征维度低），再加逆模型循环一致性。</li>
-<li>EVO-WAM：VLM 挑完成任务的前缀 + IDM 核对视频–动作一致，再自训（Cosmos3 26.9% → 68.0%）。</li>
-<li>R²-WAM：先修（让想象服从动作），再拒（对想象进度不如示范的样本做负向微调）。</li>
-<li>MERL：按可信度控制想象数据比例和时域。</li>
-</ul>
-<p>口诀：想象要验。</p>
+<p>整体 <span class="arithmatex">\(= p_{\text{plan}} \times \prod_j p_{\text{exec},j}\)</span>，执行项被连乘 n 次。例：0.9 × 0.8⁴ = 0.369；计划提到 1.0 只到 0.41，执行提到 0.9 到 0.59。</p>
+<p>口诀：计划乘执行，长任务执行被连乘放大。</p>
 </details>
-<h3 id="ar08-agentic-rl">AR08 · Agentic 和 RL 有哪两种结合方式？各举一个代表和关键数字。</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第六步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si08-gemini-robotics-15">SI08 · Gemini Robotics 1.5 的编排者和动作模型各做什么？</h3>
+<p>来源：<a href="lessons/04-orchestrate-execute.html">第 4 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>A. Agent 当 RL 的"操作员"，把人从闭环里拿掉：FIND（VLM 按场景和近期成功率选任务、用前后观察判成败，55% → 71.9%，6 小时 456 个 episode、30 次救场、无人工奖励标签）；RoboClaw（EAP 正向 + 逆向配对自重置，人力时间 −53.7%）。</p>
-<p>B. 用 RL 训练规划器本身：AgenticRoboRL（SFT + 多轮 RL，只给结束时奖励、组内相对优势、执行层不动；9B 规划器 18.1% → 71.0%，接近 Codex + 记忆的 72.1%）。</p>
-<p>组内相对优势 <span class="arithmatex">\(A_i = r_i - \bar r\)</span>；全成功或全失败的组优势全为 0，学不到东西。</p>
-<p>口诀：agent 管闭环，规划器也能练。</p>
+<p>编排者 GR-ER 1.5（VLM）：理解用户、拆任务、判断这一步成功没有、调外部工具。动作模型 GR 1.5（VLA）：把一句指令变成低层动作，对编排者来说是个"专用工具"；它自己也会"先想再做"。慢的想、快的做，频率差几十倍。</p>
+<p>口诀：经理慢想派活，工人快手干活。</p>
 </details>
-<h2 id="rsi">RSI 层级</h2>
-<h3 id="ar09">AR09 · 递归自改进的四个层级是什么？为什么说"执行上自主 ≠ 改进上自主"？</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 第七步 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si09-vla">SI09 · 规划者用轮询和事件触发监控 VLA 工具，各有什么代价？</h3>
+<p>来源：<a href="lessons/05-vla-tools.html">第 5 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>L1 episode 内纠正（SC-VLA、Inner Monologue）；L2 持久改进，写进权重或技能库（RECAP、PLD、RoboClaw）；L3 版本继承、多轮迭代（Self-Improving EFM、EVO-WAM）；L4 改进流程本身变好（具身几乎没有；软件 agent 有 Darwin Gödel Machine）。</p>
-<p>机器人能自己干活、自己采数据，只说明执行自主；只有"产生改进的流程"本身在变好，才算改进自主。有技能库也不等于 RSI。</p>
-<p>口诀：改进流程是第四层。</p>
+<p>轮询：调用次数 = 时长 ÷ 间隔，发现失败平均晚间隔的一半；间隔小调用多、间隔大反应慢。事件触发（VLAs-as-Tools）：VLA 工具主动报进度 / 失败，调用次数 = 事件数，延迟只是上报延迟。例：60 秒任务，每秒轮询 60 次 vs 5 个事件 5 次。</p>
+<p>口诀：别一直问好了没，出事了它会喊你。</p>
 </details>
-<h3 id="ar10-fp-fn">AR10 · 自改进闭环什么时候往上走、什么时候往下掉？（筛选器的误收率 fp、漏收率 fn）</h3>
-<p>来源：<a href="lessons/01-self-improvement-loop.html">第 1 章</a> 动画 · 加入 2026-11-20 · 复习记录：</p>
+<h3 id="si10">SI10 · 为什么"外面套一个好规划器"还不够？忠实度怎么进成功率？</h3>
+<p>来源：<a href="lessons/05-vla-tools.html">第 5 章</a> · 加入 2026-11-20 · 复习记录：</p>
 <details>
 <summary>答案</summary>
-<p>收下样本的成功率 precision <span class="arithmatex">\(= \dfrac{p(1-\text{fn})}{p(1-\text{fn}) + (1-p)\,\text{fp}}\)</span>，更新 <span class="arithmatex">\(p \leftarrow (1-\eta)p + \eta \cdot \text{precision}\)</span>。</p>
-<p>precision &gt; p ⇔ fp &lt; 1 − fn：筛选器比瞎猜好就往上走，越准越快；fp &gt; 1 − fn 就往下掉（奖励黑客的玩具版）；不筛选时 precision = p，原地不动。</p>
-<p>这就是"验证比生成容易"为什么是闭环的前提。</p>
-<p>口诀：验证容易闭环升。</p>
+<p>通用 VLA 有先验，可能不照调用做（让拿蓝杯子却拿红杯子）。整体 <span class="arithmatex">\(= p_{\text{plan}} \times f \times p_{\text{exec}}\)</span>，<span class="arithmatex">\(f\)</span> 是忠实度。例：0.9 × 0.6 × 0.8 = 0.432；<span class="arithmatex">\(f\)</span> 提到 0.9 得 0.648。VLAs-as-Tools 用 TAPT 专门训忠实度（Non-biased Rate +15.0）。</p>
+<p>口诀：派工单写得好，工人也得听话。</p>
+</details>
+<h3 id="si11-loo-grpo">SI11 · 留一法（LOO）优势怎么算？和 GRPO 的"减组平均"什么关系？</h3>
+<p>来源：<a href="lessons/06-train-planner.html">第 6 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p><span class="arithmatex">\(A_i = R_i - \frac{1}{G-1}\sum_{j\ne i} R_j = \frac{G}{G-1}(R_i - \bar R)\)</span>。例：[1, 0, 0, 1] → [0.667, −0.667, −0.667, 0.667]；减组平均是 [0.5, −0.5, −0.5, 0.5]，只差系数 4/3。全组相同时全是 0，不产生训练样本。</p>
+<p>口诀：跟同组其他人比，赢的加、输的减。</p>
+</details>
+<h3 id="si12-g-p-rl-sft">SI12 · 一组试 G 次，单次成功率 p，"有梯度"的概率是多少？为什么 RL 前要先 SFT？</h3>
+<p>来源：<a href="lessons/06-train-planner.html">第 6 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p><span class="arithmatex">\(1 - p^G - (1-p)^G\)</span>（不全成也不全败）。G = 6：p = 0.1 时 0.469，p = 0.5 时 0.969。规划器太弱时大多数组全失败，RL 吃不饱；先 SFT 把 p 抬到中间。</p>
+<p>口诀：全对全错学不到，先 SFT 抬到中间。</p>
+</details>
+<h2 id="wam-78">三、WAM 与奖励（第 7–8 章）</h2>
+<h3 id="si13-aw-0">SI13 · AW-0 的三个专家是什么、怎么去噪、注意力怎么连？</h3>
+<p>来源：<a href="lessons/07-agentic-wam.html">第 7 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>C 代码（masked 离散扩散，逐步揭开 token）、V 视频（flow matching）、A 动作（flow matching），在一个 MoT 里同时去噪。注意力块因果 C → V → A：代码只看代码，视频看代码和视频，动作三块都看。</p>
+<p>口诀：先写计划再想象再动手，顺序写在 mask 里。</p>
+</details>
+<h3 id="si14-aw-0-711-329">SI14 · AW-0 默认模式下代码不执行，为什么去掉代码专家真机分数从 71.1 掉到 32.9？</h3>
+<p>来源：<a href="lessons/07-agentic-wam.html">第 7 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>代码是结构化的计划（做哪一步、对哪个物体、什么参数），通过注意力给视频和动作当条件；不执行也在起作用。顺序也重要：V → C → A 只有 48.3；代码自回归生成 54.5（延迟 0.55 s vs 联合去噪 0.23 s）。混合模式下代码检查通过可作为 CaP 程序执行。</p>
+<p>口诀：提纲不交也有用，执行时就是技能库。</p>
+</details>
+<h3 id="si15-steps-to-go">SI15 · steps-to-go 怎么同时变成奖励和成功检测器？</h3>
+<p>来源：<a href="lessons/08-reward-sources.html">第 8 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>模型预测 <span class="arithmatex">\(d(o, g)\)</span> = 还要几步。奖励 <span class="arithmatex">\(r_t = d(o_t, g) - d(o_{t+1}, g)\)</span>；<span class="arithmatex">\(d\)</span> ≤ 阈值判成功、结束这一局。奖励总和裂项相消 = <span class="arithmatex">\(d_0 - d_T\)</span>。打分用一份冻结的 SFT 检查点，不跟着策略漂。例：d = 10, 8, 8, 5, 6, 2, 0 → r = 2, 0, 3, −1, 4, 2。</p>
+<p>口诀：剩余步数少几步就得几分，到零就是成功。</p>
+</details>
+<h3 id="si16-recap">SI16 · RECAP 的"优势指示"是什么？和"只留成功的"有什么不同？</h3>
+<p>来源：<a href="lessons/08-reward-sources.html">第 8 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>训价值函数 V，算优势 <span class="arithmatex">\(A = R - V\)</span>，二值化 <span class="arithmatex">\(I = \mathbb 1[A &gt; \epsilon]\)</span> 当一个输入喂给策略，照常模仿所有数据；部署时固定 <span class="arithmatex">\(I = 1\)</span>。不丢差数据，只贴标签，训练仍是普通模仿学习，适合 flow matching VLA。</p>
+<p>口诀：差数据不扔，贴上"差"的标签，部署只要"好"。</p>
+</details>
+<h2 id="912">四、真机、技能库、想象（第 9–12 章）</h2>
+<h3 id="si17-find">SI17 · FIND 怎么选下一个练习任务？</h3>
+<p>来源：<a href="lessons/09-real-world-practice.html">第 9 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>权重 <span class="arithmatex">\(w_i = \max(\epsilon, 1-\hat p_i)\)</span>（式 9），把当前场景做不了的置 0，再归一化（式 10）。ε 是下限，防止学会的任务永远不被抽到、发现不了退步。例：30% / 60% / 95%、ε = 0.1 → 0.583 / 0.333 / 0.083。</p>
+<p>口诀：一减成功率当权重，加个下限防退步。</p>
+</details>
+<h3 id="si18-pld">SI18 · PLD 的三个阶段分别做什么？</h3>
+<p>来源：<a href="lessons/09-real-world-practice.html">第 9 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>探测：冻结 VLA，训轻量残差策略（<span class="arithmatex">\(a = a_{\text{base}} + \delta\)</span>）在失败区接管。学习：混合 rollout，先让基础策略走若干步再让残差接管，数据贴近基础策略的分布又包含恢复行为。蒸馏：把这些轨迹 SFT 回 VLA。</p>
+<p>口诀：小徒弟去失败区探路，救法蒸馏回老师傅。</p>
+</details>
+<h3 id="si19">SI19 · 技能库在四个层级里处于哪层？维护技能库有哪四种编辑？</h3>
+<p>来源：<a href="lessons/10-skill-library.html">第 10 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>成功程序存库 = L2；更好的库让下一轮做成更多、再长出更好的技能 = L3；产出编辑的技能学习器本身也在变好（PRACTICE）≈ L4 的苗头。四种编辑：增加、改进、合并、删除。只增不减会让检索越来越吵（库 20 条命中 0.2，200 条命中 0.02）。</p>
+<p>口诀：做成的程序记进菜谱，增改合删四种编辑。</p>
+</details>
+<h3 id="si20">SI20 · 为什么自主练习要挑"新又学得会"（中等难度）的任务？</h3>
+<p>来源：<a href="lessons/10-skill-library.html">第 10 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>成功率 p 的任务结果方差 <span class="arithmatex">\(p(1-p)\)</span>，p = 0.5 时最大（0.25），p = 0.05 或 0.95 时只有 0.0475。太难学不会、太易没新东西。和"组内有成有败才有梯度"同一个道理（第 6 章）。p(1−p) 是讲义的简化，RATs 原文说的是 novel yet learnable。</p>
+<p>口诀：太易太难都不玩，够得着的最上瘾。</p>
+</details>
+<h3 id="si21-e-h-merl">SI21 · 世界模型每步出错概率 e，滚 h 步至少错一次的概率是多少？MERL 怎么用它？</h3>
+<p>来源：<a href="lessons/11-imagination-rl.html">第 11 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p><span class="arithmatex">\(1-(1-e)^h\)</span>。e = 0.05：5 步 0.226，20 步 0.642。MERL 让模拟器可信度决定想象数据占比和时域，rollout 内按动作块可信度决定是否拿去训、权重多大。</p>
+<p>口诀：预报越远越不准，可信多少给多少。</p>
+</details>
+<h3 id="si22">SI22 · 在想象里练时，策略为什么会"钻世界模型的空子"？怎么防？</h3>
+<p>来源：<a href="lessons/11-imagination-rl.html">第 11 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>世界模型在没数据的地方容易错出"假的高奖励"，策略优化的是想象里的奖励，会被吸过去（例：假峰在 0.8，想象奖励 1.5，真实 0）。防法：离数据远的想象降低可信度或不用（MERL）；新策略的数据回去修世界模型（World-VLA-Loop）；让世界模型自己找错（第 12 章）。</p>
+<p>口诀：模型在没数据处会错，策略专往那里钻。</p>
+</details>
+<h3 id="si23-evo-wam">SI23 · EVO-WAM 用自己生成的数据训练自己，两道筛子各查什么？</h3>
+<p>来源：<a href="lessons/12-self-improving-wm.html">第 12 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>第一道 VLM：视频里任务做完了没有（选做完的前缀）。第二道逆动力学模型 IDM：视频和动作对不对得上（视频像成功、动作是乱的照样执行失败）。两道都过才训练，多轮迭代。Cosmos3 在 7 个新任务上 26.9% → 68.0%。</p>
+<p>口诀：自己生成两道筛，做完了还得动作对得上。</p>
+</details>
+<h3 id="si24-r2-wam">SI24 · R²-WAM 的"修复再拒绝"是什么？</h3>
+<p>来源：<a href="lessons/12-self-improving-wm.html">第 12 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>修复：用运动学对齐分训练，让预测视频忠实反映输入动作。拒绝：用修好的模型想象采样动作和示范动作的结果，采样动作预测进度比示范低一个 margin 以上的做负向微调。例：示范 0.8、margin 0.1，进度 0.65 和 0.5 的被拒绝。</p>
+<p>口诀：先校准尺子，再量谁比示范差一截。</p>
+</details>
+<h2 id="1314">五、风险、证据与复盘（第 13–14 章）</h2>
+<h3 id="si25">SI25 · 为什么按代理分数反复挑最高的，真实质量可能反而下降？</h3>
+<p>来源：<a href="lessons/13-risks-evidence.html">第 13 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>在有误差的分数上取最大值，选中的常常是误差最大的（优化器诅咒 / Goodhart）。例：代理挑中 0.95 的候选，真实只有 0.3，遗憾 0.4。多轮时漏洞被后代继承，代理越涨越快，真实往下掉。DGM 报告过 objective hacking。</p>
+<p>口诀：有误差的分数反复挑最高，挑中的是误差最大的。</p>
+</details>
+<h3 id="si26">SI26 · 证明"自改进真的有效、而且是递归的"要哪六条证据？</h3>
+<p>来源：<a href="lessons/13-risks-evidence.html">第 13 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>1 独立评测（打分的不是被训练的那套）；2 多轮曲线（增益一轮轮还在，才谈得上递归）；3 去掉自改进的对照（同算力、同交互）；4 留出任务；5 多个随机种子；6 看失败样例。</p>
+<p>口诀：独立裁判多轮对照，留出任务多种子看失败。</p>
+</details>
+<h3 id="si27">SI27 · 一个机器人自改进系统有哪八个零件？哪个不参与训练？</h3>
+<p>来源：<a href="lessons/14-wrap-up.html">第 14 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>规划者、执行者、世界模型、奖励 / 价值 / 判官、筛选、更新（权重 / 技能库）、世界模型自己变好、评估与证据。前七个转圈（挑 → 做 → 想 → 打分 → 筛 → 改），评估与证据站在圈外当裁判，不参与训练。</p>
+<p>口诀：七个零件转一圈，裁判站圈外。</p>
+</details>
+<h3 id="si28">SI28 · 怎么估算一套真机自练系统一天能练多少、要几轮？</h3>
+<p>来源：<a href="lessons/14-wrap-up.html">第 14 章</a> · 加入 2026-11-20 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>局数 = 小时 × 每小时局数（FIND 约 76）；人工次数 = 局数 × 每百局次数 / 100（约 6.6）；想象占比 r 时总数据 = 真机 ÷ (1 − r)。轮数 <span class="arithmatex">\(k = \lceil \ln\frac{1-p^*}{1-p_0} / \ln(1-a) \rceil\)</span>。例：8 小时 608 局、约 40 次人工；55% → 90%、a = 0.2 要 7 轮。</p>
+<p>口诀：一天多少局、要人几次、想象放大几倍，先算账。</p>
 </details>
 <hr />
-<h2 id="_4">已掌握</h2>
+<h2 id="_2">已掌握</h2>
 </main>
 <div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
 <footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/self-improving-robots">github.com/wikieden/self-improving-robots</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>

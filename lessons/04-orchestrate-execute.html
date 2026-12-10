@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 4 章 · 编排 + 执行：快慢两层怎么分工 · 从工具到自我进化</title>
+<meta name="description" content="Gemini Robotics 1.5 把&quot;想&quot;和&quot;做&quot;分给两个模型，为什么这样分？两层之间传什么？整件事失败时，该怪计划还是怪执行？RoboOS 的共享记忆解决了什么？">
+<link rel="canonical" href="https://wikieden.github.io/self-improving-robots/lessons/04-orchestrate-execute.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="第 4 章 · 编排 + 执行：快慢两层怎么分工 · 从工具到自我进化">
+<meta property="og:description" content="Gemini Robotics 1.5 把&quot;想&quot;和&quot;做&quot;分给两个模型，为什么这样分？两层之间传什么？整件事失败时，该怪计划还是怪执行？RoboOS 的共享记忆解决了什么？">
+<meta property="og:url" content="https://wikieden.github.io/self-improving-robots/lessons/04-orchestrate-execute.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/self-improving-robots/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="第 4 章 · 编排 + 执行：快慢两层怎么分工 · 从工具到自我进化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/self-improving-robots/og.png">
+<meta name="twitter:title" content="第 4 章 · 编排 + 执行：快慢两层怎么分工 · 从工具到自我进化">
+<meta name="twitter:description" content="Gemini Robotics 1.5 把&quot;想&quot;和&quot;做&quot;分给两个模型，为什么这样分？两层之间传什么？整件事失败时，该怪计划还是怪执行？RoboOS 的共享记忆解决了什么？">
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+:root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}}
+:root[data-theme="light"]{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe6da;--mute:#a39d90;--line:#2f2c27;--card:#1c1b18;--acc:#e0896d;--acc2:#7fb0d8;--code:#23211d;--quote:#201e1a}
+:root[data-theme="sepia"]{--bg:#f4ecdc;--fg:#3b3127;--mute:#7a6a58;--line:#e0d3ba;--card:#faf4e8;--acc:#9c4a26;--acc2:#3d6a8a;--code:#ebe0c9;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#8a3f22;--acc2:#2e6b4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#f0a07a;--acc2:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.layout.has-toc{grid-template-columns:250px minmax(0,1fr) 210px;max-width:1340px}
+aside.otoc{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:28px 14px 40px 16px;border-left:1px solid var(--line);font-size:13px;line-height:1.5}
+aside.otoc .h{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.08em;margin:0 0 8px}
+aside.otoc a{display:block;padding:3px 0 3px 10px;color:var(--mute);text-decoration:none;border-left:2px solid transparent;margin-left:-2px}
+aside.otoc a:hover{color:var(--acc)} aside.otoc a.on{color:var(--acc);border-left-color:var(--acc)}
+aside.otoc .sep{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:1240px){.layout.has-toc{grid-template-columns:250px minmax(0,1fr)} aside.otoc{display:none}}
+main>h1+blockquote,main>h1+.run+blockquote{border-left:0;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);padding:10px 0;font-size:.95em}
+nav.side a.cur{background:none;box-shadow:inset 2px 0 0 var(--acc);border-radius:0}
+
+body{font-family:var(--sans)}
+h1,h2,h3,header.top .brand{font-family:var(--serif)}
+h1{font-weight:700;letter-spacing:-.005em}
+h2{border-top:0;border-bottom:1px solid var(--line);padding:0 0 6px}
+.kick{font:600 12px/1.4 var(--sans);letter-spacing:.12em;color:var(--acc);text-transform:uppercase}
+.btn{border-radius:3px}
+.btn.p{background:var(--acc);color:var(--bg)!important}
+blockquote{background:none;border-left:2px solid var(--acc);border-radius:0}
+details{border-radius:4px}
+.card{border-radius:4px}
+.tag{display:inline-block;font:500 11.5px/1.5 var(--sans);padding:0 8px;border-radius:2px;border:1px solid var(--line);color:var(--mute);margin-right:4px;vertical-align:1px}
+.tag.hot{border-color:var(--acc);color:var(--acc)} .tag.focus{border-color:var(--acc2);color:var(--acc2)}
+
+.wk-nav{background:var(--card);border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}
+.wk-nav .wk-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.wk-nav a{color:var(--fg);text-decoration:none}
+.wk-nav a:hover{color:var(--acc)}
+.wk-nav .wk-home{font-weight:700;letter-spacing:.02em}
+.wk-nav .wk-home::before{content:"◆ ";color:var(--acc)}
+.wk-nav .wk-links{display:flex;flex-wrap:wrap;gap:2px 12px}
+.wk-nav .wk-links a.on{color:var(--acc);font-weight:600}
+.wk-nav .wk-crumbs{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 160px}
+.wk-nav .wk-crumbs a{color:var(--mute)} .wk-nav .wk-crumbs a:hover{color:var(--acc)}
+.wk-nav .wk-crumbs .sep{margin:0 5px;opacity:.6}
+.wk-gh{display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.wk-gh img{display:block;height:20px;border:0;border-radius:0;background:none}
+.wk-foot{max-width:860px;margin:32px auto 8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+ display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px}
+.wk-foot .wk-q{font-weight:600;margin-right:4px}
+.wk-foot a{text-decoration:none}
+.wk-foot .wk-gh{margin-left:0}
+@media (max-width:640px){.wk-nav .wk-crumbs{flex-basis:100%;order:3}.wk-gh{margin-left:0}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<nav class="wk-nav" aria-label="全站导航"><div class="wk-in"><a class="wk-home" href="https://wikieden.github.io/" title="回到个人主页">wikieden</a><span class="wk-links"><a href="https://wikieden.github.io/ai-books/" class="on">知识</a><a href="https://wikieden.github.io/ai-books/routes/">路线</a><a href="https://wikieden.github.io/ai-books/graph/">图谱</a><a href="https://wikieden.github.io/#sites">研究</a><a href="https://wikieden.github.io/projects/">工程</a><a href="https://wikieden.github.io/#about">关于</a></span><span class="wk-crumbs"><a href="https://wikieden.github.io/ai-books/">知识</a><span class="sep">/</span><a href="../index.html">从工具到自我进化</a><span class="sep">/</span><span>第 4 章 · 编排 + 执行：快慢两层怎么分工</span></span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span></div></nav>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">从工具到自我进化</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/routes/">学习路线</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout has-toc"><nav class="side" aria-label="章节"><div class="h">从工具到自我进化</div><a href="index.html">讲义目录</a><a href="01-rsi-levels.html"><span class="n">1</span>什么是递归自改进：四个层级和&quot;增益会不会越来越小&quot;</a><a href="02-filter-loop.html"><span class="n">2</span>最小自改进闭环：生成 → 筛选 → 训练</a><a href="03-llm-planner.html"><span class="n">3</span>让大模型当规划器：有用 × 能做、闭环反馈、写程序</a><a href="04-orchestrate-execute.html" class="cur"><span class="n">4</span>编排 + 执行：快慢两层怎么分工</a><a href="05-vla-tools.html"><span class="n">5</span>VLA 当工具，VLA 自己调工具</a><a href="06-train-planner.html"><span class="n">6</span>训练规划器本身：把 coding agent 的后训练搬到机器人</a><a href="07-agentic-wam.html"><span class="n">7</span>WAM 与 Agentic WAM：把计划、想象和动作放进一个模型</a><a href="08-reward-sources.html"><span class="n">8</span>奖励从哪来：steps-to-go、优势指示、判官</a><a href="09-real-world-practice.html"><span class="n">9</span>真机自练：谁来重置、练什么、怎么改</a><a href="10-skill-library.html"><span class="n">10</span>技能库自己长大：先玩、诊断修复、增删合并</a><a href="11-imagination-rl.html"><span class="n">11</span>在想象里练：世界模型当训练场</a><a href="12-self-improving-wm.html"><span class="n">12</span>世界模型自己变好：验证、自训、修复再拒绝</a><a href="13-risks-evidence.html"><span class="n">13</span>风险与证据：怎样才算真的&quot;自己变强了&quot;</a><a href="14-wrap-up.html"><span class="n">14</span>总复盘：一张图串起整个自改进系统</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a></nav><main>
+<h1 id="4">第 4 章 · 编排 + 执行：快慢两层怎么分工</h1><div class="run"><a class="btn" href="../animations/04-shared-memory.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/self-improving-robots/blob/main/code/notebooks/ch04_orchestrate_execute.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch04_orchestrate_execute.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/self-improving-robots
+cd self-improving-robots/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch04_orchestrate_execute.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p>本章回答：Gemini Robotics 1.5 把"想"和"做"分给两个模型，为什么这样分？两层之间传什么？整件事失败时，该怪计划还是怪执行？RoboOS 的共享记忆解决了什么？<br />
+讲解日期：2026-11-20 · 上一章：<a href="../lessons/03-llm-planner.html">第 3 章 让大模型当规划器</a> · 下一章：<a href="../lessons/05-vla-tools.html">第 5 章 VLA 当工具，VLA 自己调工具</a><br />
+对应原文：Gemini Robotics 1.5 <code>papers/gemini-robotics-1.5-2510.03342.txt</code> L141–L150（orchestrator + action model）、L20（think before acting）；RoboOS <code>papers/roboos-2505.03673.txt</code> L26–L37（Brain-Cerebellum、Real-Time Shared Memory）。<br />
+本章缩写：GR = Gemini Robotics；ER = Embodied Reasoning（具身 / 推理）；VLM = Vision-Language Model（视觉 / 语言 / 模型）；VLA = Vision-Language-Action（视觉 / 语言 / 动作）；MLLM = Multimodal Large Language Model（多模态 / 大 / 语言模型）；MT = Motion Transfer（动作 / 迁移）。全部缩写见 <a href="../lessons/appendix-glossary.html">附录 · 缩写与术语表</a></p>
+</blockquote>
+<h2 id="_1">讲解</h2>
+<h3 id="2026-11-20">第一步：慢的想、快的做（2026-11-20）</h3>
+<p><strong>类比：项目经理和工人。</strong> 经理几分钟看一次进度、派下一件活；工人每秒都在动手。让经理去拧螺丝太慢，让工人去排工期又看不全。</p>
+<p>Gemini Robotics 1.5 的 agent 系统由两部分组成（L141–L150）：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>模型</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编排者 orchestrator</td>
+<td>GR-ER 1.5（VLM）</td>
+<td>理解用户、拆任务、判断这一步成功没有、调外部工具查信息</td>
+</tr>
+<tr>
+<td>动作模型 action model</td>
+<td>GR 1.5（VLA）</td>
+<td>把编排者的一句指令变成低层动作；对编排者来说它是一个"专用工具"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>例子</strong>（编的）：一个 12 秒的子任务，大脑每 3 秒想一次，VLA 每秒出 10 次动作。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大脑思考</td>
+<td>12 ÷ 3 = 4</td>
+</tr>
+<tr>
+<td>VLA 出动作</td>
+<td>12 × 10 = 120</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：频率差 30 倍，就该是两个模型；大的慢慢想，小的快快做。</p>
+<h3 id="2026-11-20_1">第二步：两层之间传什么（2026-11-20）</h3>
+<p><strong>类比：经理给工人的派工单。</strong> 写"把杯子放好"太含糊；写"把左手边第二个红杯子放到托盘左上角"才能干。</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>例子</th>
+<th>好处</th>
+<th>坏处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一句自然语言子任务</td>
+<td>"拿起红杯子"</td>
+<td>通用，VLA 原本就吃语言</td>
+<td>含糊；VLA 可能不照做（第 5 章）</td>
+</tr>
+<tr>
+<td>点 / 框</td>
+<td>杯子的像素坐标</td>
+<td>精确</td>
+<td>只适合"去哪里"类任务</td>
+</tr>
+<tr>
+<td>程序</td>
+<td><code>pick(red_cup); place(tray, 'top_left')</code></td>
+<td>可组合、可存库</td>
+<td>要有原语库（第 3、10 章）</td>
+</tr>
+<tr>
+<td>成功信号（反向）</td>
+<td>"这一步完成了 / 失败了"</td>
+<td>编排者据此切换下一步</td>
+<td>检测不准会出事（第 2 章）</td>
+</tr>
+</tbody>
+</table>
+<p>Gemini Robotics 1.5 还让 VLA 自己"先想再做"（think before acting，L20）：动作和一段内部的自然语言推理交替输出。这把一部分规划挪进了执行层（第 5 章 ECoT 是同一路线）。</p>
+<p><strong>一句话</strong>：接口决定了两层能不能对上；语言最通用，也最容易被误解。</p>
+<h3 id="2026-11-20_2">第三步：成功率拆账：该怪计划还是执行（2026-11-20）</h3>
+<p><strong>类比：装修延期，是设计图错了还是工人手艺差？</strong></p>
+<p>整件事成功 = 计划对 × 每个子任务都执行成功：</p>
+<div class="arithmatex">\[P(\text{成功}) = p_{\text{plan}} \times \prod_{j=1}^{n} p_{\text{exec},j}\]</div>
+<p><span class="arithmatex">\(\prod\)</span> 读 "连乘"，<span class="arithmatex">\(j\)</span> 从 1 到 n 是第几个子任务。</p>
+<p><strong>例子</strong>（编的）：计划对的概率 0.9，4 个子任务各 0.8。</p>
+<table>
+<thead>
+<tr>
+<th>改哪里</th>
+<th>整体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不改</td>
+<td>0.9 × 0.8⁴ = 0.369</td>
+</tr>
+<tr>
+<td>计划提到 1.0</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td>每个子任务执行提到 0.9</td>
+<td>0.9 × 0.9⁴ = 0.59</td>
+</tr>
+</tbody>
+</table>
+<p>子任务越多，执行的短板被连乘放大，提执行比提计划划算。这也是后面第 8–9 章大部分"自改进"改的是 VLA 执行层的原因。</p>
+<p><strong>一句话</strong>：长任务里执行误差被连乘放大，先看执行层。</p>
+<p><img alt="成功率拆账：计划 0.9、4 个子任务各执行 0.8" src="../figures/04-orchestrate-execute-split.png" />
+<em>图 4-1 · 计划 0.9、4 个子任务各 0.8：提计划和提执行各能到多少</em></p>
+<h3 id="roboos2026-11-20">第四步：RoboOS：大脑、小脑、共享记忆（2026-11-20）</h3>
+<p><strong>类比：一个工地多个工人，有一块公告板。</strong> 谁领了哪件活写在板上，别人就不会重复做。</p>
+<p>RoboOS 有三块（L26–L37）：Embodied Brain（RoboBrain，一个 MLLM，负责全局感知和决策）、Cerebellum Skill Library（小脑技能库，可插拔的执行技能）、Real-Time Shared Memory（实时共享记忆，同步多台机器人的状态）。</p>
+<p><strong>例子</strong>（编的）：两台机器人，5 个子任务各 4 / 3 / 3 / 2 / 2 秒，谁空了谁去公告板领下一个。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>完工时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有共享记忆：机器人 1 做子任务 1、4、5，机器人 2 做 2、3</td>
+<td>8 秒</td>
+</tr>
+<tr>
+<td>没有共享记忆：子任务 1 被两台各做一遍</td>
+<td>10 秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：多机协作的瓶颈常常不是谁更聪明，而是谁知道别人在干什么。</p>
+<h3 id="_2">动画演示：共享记忆与多机调度</h3>
+<p><img alt="共享记忆与多机调度" src="../animations/04-shared-memory.gif" /></p>
+<p>可交互版：<a href="../animations/04-shared-memory.html">animations/04-shared-memory.html</a></p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>上半：有共享记忆，8 秒完工（第四步表格第一行）。</li>
+<li>下半：子任务 1 被做两遍，10 秒完工（第四步表格第二行）。</li>
+<li>红线是当前时间，色块上的数字是子任务编号。</li>
+</ol>
+<h2 id="_3">练习与作答记录</h2>
+<p><strong>题 1</strong>（第三步）：一个 6 步任务，计划对 0.95，每步执行 0.85。算整体成功率；再算"计划提到 1.0"和"每步执行提到 0.95"各是多少，哪个划算？</p>
+<p><strong>作答</strong>：（待作答）</p>
+<p><strong>题 2</strong>（第二步）：编排者说"把杯子放好"，VLA 把杯子放进了水槽。从接口的角度，说出两种改法。</p>
+<p><strong>作答</strong>：（待作答）</p>
+<p><strong>题 3</strong>（第一、四步）：Gemini Robotics 1.5 的编排 + 执行、RoboOS 的共享记忆，在第 1 章的四个层级里算第几层？为什么？</p>
+<p><strong>作答</strong>：（待作答）</p>
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p>经理慢想派活，工人快手干活；<br />
+派工单要写清，语言最通用也最含糊；<br />
+计划乘执行，长任务执行被连乘放大；<br />
+多机一块公告板，领过的活别人看得见。</p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<p>SI07（成功率拆账：计划 × 执行连乘）、SI08（编排者和动作模型各做什么）</p>
+<h2 id="_6">附录 · 延伸阅读</h2>
+<blockquote>
+<p>留给以后深入学习用，不影响本章主线。★ 是建议先读的。</p>
+</blockquote>
+<h3 id="_7">推荐阅读</h3>
+<table>
+<thead>
+<tr>
+<th>读什么</th>
+<th>读哪里</th>
+<th>读它为了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★ Gemini Robotics 1.5</td>
+<td><code>papers/gemini-robotics-1.5-2510.03342.txt</code> Agentic System Architecture（L141 起）</td>
+<td>编排者 + 动作模型的原始设计</td>
+</tr>
+<tr>
+<td>RoboOS</td>
+<td><code>papers/roboos-2505.03673.txt</code> §1（L64 起）</td>
+<td>大脑 / 小脑 / 共享记忆</td>
+</tr>
+<tr>
+<td>VLA 面试资料 06、07</td>
+<td>06、07</td>
+<td>五种架构模板、层间接口</td>
+</tr>
+<tr>
+<td>GR00T 2 讲义</td>
+<td><a href="https://wikieden.github.io/reading-gr00t2/lessons/index.html">gr00t2</a> agent 协作章</td>
+<td>另一家的大脑 + WAM 分工</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">数学原理</h3>
+<ul>
+<li><strong>连乘放大短板</strong>：<span class="arithmatex">\(\ln P = \ln p_{\text{plan}} + \sum_j \ln p_{\text{exec},j}\)</span>，n 个子任务时执行项占 n 份，计划只占 1 份。</li>
+<li><strong>贪心调度</strong>：每次把下一个任务给最早空闲的机器人，是经典的 List Scheduling，完工时间不超过最优的 2 倍。</li>
+</ul>
+<h3 id="_9">公式清单</h3>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(p_{\text{plan}} \prod_j p_{\text{exec},j}\)</span></td>
+<td>整件事成功率</td>
+</tr>
+<tr>
+<td>调用次数 = 时长 ÷ 周期</td>
+<td>大脑 / VLA 的频率差</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10">代码对照：把本章的数字用代码算一遍</h3>
+<blockquote>
+<p>用 Python + NumPy 把讲义里讲过的数算一遍，不算练习题。代码在仓库本地 <code>self-improving-robots/solutions/chapter-code/ch04_orchestrate_execute.py</code>，配套测试 <code>tests/test_ch01_07.py</code>，notebook 在 <code>notebooks/ch04_orchestrate_execute.ipynb</code>。Mac 上直接能跑，不需要 GPU：</p>
+<p><code>bash  
+cd self-improving-robots/solutions/chapter-code  
+uv run python ch04_orchestrate_execute.py  
+uv run pytest tests/test_ch01_07.py</code></p>
+</blockquote>
+<p><strong>讲义 ↔ 代码</strong>（数字是编的）：</p>
+<table>
+<thead>
+<tr>
+<th>讲义</th>
+<th>公式</th>
+<th>写法</th>
+<th>跑出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一步 频率</td>
+<td>12÷3、12×10</td>
+<td><code>calls_per_subtask(12, 3, 10)</code></td>
+<td>(4, 120)</td>
+</tr>
+<tr>
+<td>第三步 拆账</td>
+<td><span class="arithmatex">\(0.9 \times 0.8^4\)</span></td>
+<td><code>chain_success(0.9, [0.8]*4)</code></td>
+<td>0.369</td>
+</tr>
+<tr>
+<td>第四步 共享记忆</td>
+<td>贪心</td>
+<td><code>greedy_schedule([4,3,3,2,2], 2)</code></td>
+<td>8 秒</td>
+</tr>
+<tr>
+<td>第四步 无共享记忆</td>
+<td>子任务 1 做两遍</td>
+<td><code>no_memory_makespan(..., [0])</code></td>
+<td>10 秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键几行</strong>：</p>
+<pre><code class="language-python">r = int(np.argmin(free))     # 谁最早空闲谁领活（共享记忆里看得到）
+free[r] += d
+return p_plan * float(np.prod(p_exec))   # 计划 × 执行连乘
+</code></pre>
+<p><strong>代码里才看得到的 2 件事</strong>：</p>
+<ul>
+<li>代码里子任务编号从 0 数，讲义从 1 数：代码的"子任务 0"就是讲义的"子任务 1"。</li>
+<li>无共享记忆的版本只模拟了"重复做"一种代价；真实系统还会有抢同一物体、互相挡路。</li>
+</ul>
+<p><strong>自己改一改</strong>（不影响练习答案）：</p>
+<ul>
+<li>加第三台机器人，看完工时间。</li>
+<li>子任务数从 4 改到 10，看提执行和提计划的差距怎么变。</li>
+</ul><nav class="pager"><a href="03-llm-planner.html">← 第 3 章 · 让大模型当规划器：有用 × 能做、闭环反馈、写程序</a><a href="05-vla-tools.html">第 5 章 · VLA 当工具，VLA 自己调工具 →</a></nav>
+</main><aside class="otoc" aria-label="本页目录"><div class="h">本页</div><a href="#_1">讲解</a><a href="#_3">练习与作答记录</a><a href="#_4">口诀</a><a href="#_5">本章复习卡片</a><a href="#_6">附录 · 延伸阅读</a><div class="sep"><div class="h">在图谱里</div><a href="https://wikieden.github.io/ai-books/graph/#c:rsi:04-orchestrate-execute">本章的概念和跨书链接 →</a><a href="https://wikieden.github.io/ai-books/routes/">它在哪条学习路线上 →</a></div></aside></div>
+<div class="wk-foot"><span class="wk-q">觉得有用？</span><span class="wk-gh"><a href="https://github.com/wikieden/self-improving-robots" title="在 GitHub 上给 self-improving-robots 点星"><img src="https://img.shields.io/github/stars/wikieden/self-improving-robots?style=social&amp;label=Star" alt="Star" loading="lazy"></a><a href="https://github.com/wikieden" title="在 GitHub 上关注 wikieden"><img src="https://img.shields.io/github/followers/wikieden?style=social&amp;label=Follow" alt="Follow" loading="lazy"></a></span><a href="https://wikieden.github.io/">← 回个人主页</a></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/self-improving-robots">github.com/wikieden/self-improving-robots</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script><script>(function(){var t=document.querySelector("aside.otoc");if(!t||!("IntersectionObserver" in window))return;
+var as=[].slice.call(t.querySelectorAll('a[href^="#"]')),m={};as.forEach(function(a){m[decodeURIComponent(a.hash.slice(1))]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&m[e.target.id]){as.forEach(function(a){a.classList.remove("on")});m[e.target.id].classList.add("on")}})},{rootMargin:"0px 0px -70% 0px"});
+document.querySelectorAll("main h2[id]").forEach(function(h){io.observe(h)})})();</script>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生成筛选训练闭环</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 2 章 · 最小闭环：筛选器准、带噪、有漏洞</h1>
+<p class="sub">配套讲义：<a href="../lessons/02-filter-loop.html">第 2 章 · 最小自改进闭环：生成 → 筛选 → 训练</a> 第二、三步。玩具设定（编的）：4 个动作 A / B / C / D 真实成功率 0.2 / 0.5 / 0.9 / 0.1；每轮按策略生成 → 筛选器留下"成功"的 → 把策略换成留下来的数据分布。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 420"></svg></div>
+<div class="stats">
+<div class="stat"><div class="l">轮次</div><div class="v" id="sk">0</div></div>
+<div class="stat"><div class="l">准的筛选器</div><div class="v" id="s1">0.420</div></div>
+<div class="stat"><div class="l">误留失败</div><div class="v" id="s2">0.420</div></div>
+<div class="stat"><div class="l">有漏洞（D 被判成功）</div><div class="v" id="s3">0.420</div></div>
+</div>
+<div class="row ctl"><label>带噪筛选器误留失败的比例</label><input type="range" id="fp" min="0" max="0.8" step="0.1" value="0.3"><span id="fpv">0.3</span></div>
+<div class="row ctl"><label>漏洞：D 被判成功的概率</label><input type="range" id="lh" min="0.1" max="1" step="0.05" value="0.95"><span id="lhv">0.95</span></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头</button></div>
+<p class="note">看点：① 上面三条线是三种筛选器下的<strong>真实</strong>成功率。准的（绿）最快；带噪的（蓝）慢一些但一直在涨。② 有漏洞的（红）先涨后跌：策略越来越偏向 D，因为筛选器把 D 当成功，可 D 真的只成功 10%。③ 下面的柱子是"有漏洞"那条线的策略：看 D 的柱子怎么长起来。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv'),S=[0.2,0.5,0.9,0.1],P0=[0.4,0.3,0.2,0.1],K=10,N=['A','B','C','D'];let k,runs;
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function step(pi,acc){const w=pi.map((v,i)=>v*acc[i]),z=w.reduce((a,b)=>a+b);return w.map(v=>v/z)}
+function reset(){const fp=+$('fp').value,lh=+$('lh').value;$('fpv').textContent=fp;$('lhv').textContent=lh;
+  const accs=[S,S.map(s=>s+fp*(1-s)),[0.2,0.5,0.9,lh]];
+  runs=accs.map(acc=>{let pi=P0.slice();const p=[pi];for(let i=0;i<K;i++){pi=step(pi,acc);p.push(pi)}return p});k=0;draw()}
+$('fp').oninput=$('lh').oninput=()=>{ANIM.stop();reset()};
+function draw(){clear(sv);const ax=axes(sv,70,30,560,200,K,0.3,1,'轮次','真实成功率');
+  const cols=['var(--good)','var(--accent)','var(--bad)'];
+  runs.forEach((r,j)=>{poly(sv,r.slice(0,k+1).map((pi,i)=>[ax.px(i),ax.py(dot(pi,S))]),cols[j])});
+  const pi=runs[2][k];txt('有漏洞那条线的策略 π（选每个动作的概率）',{x:70,y:300,class:'m'},sv);
+  pi.forEach((v,i)=>{const x=110+i*130;el('rect',{x,y:400-90*v,width:60,height:90*v,fill:i==3?'var(--bad)':'var(--teal)'},sv);
+    txt(`${N[i]} ${v.toFixed(2)}`,{x:x+30,y:395-90*v-4,'text-anchor':'middle'},sv);txt(`真成功 ${S[i]}`,{x:x+30,y:416,'text-anchor':'middle',class:'m'},sv)});
+  $('sk').textContent=k;['s1','s2','s3'].forEach((id,j)=>$(id).textContent=dot(runs[j][k],S).toFixed(3))}
+function next(){if(k>=K)return false;k++;draw();return true}
+setupPlayer({captureSeed:7,reset,next},600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>
