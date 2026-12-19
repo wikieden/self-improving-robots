@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/self-improving-robots/animations/07-aw0-mask.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AW-0 块因果注意力与三种去噪</title><link rel="stylesheet" href="anim.css"></head>
+<html lang="zh"><head><meta name="description" content="AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型：《从工具到自我进化》第 7 章 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/self-improving-robots/animations/07-aw0-mask.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型 · 从工具到自我进化">
+<meta property="og:description" content="AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型：《从工具到自我进化》第 7 章 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/self-improving-robots/animations/07-aw0-mask.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/self-improving-robots/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型 · 从工具到自我进化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/self-improving-robots/og.png">
+<meta name="twitter:title" content="AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型 · 从工具到自我进化">
+<meta name="twitter:description" content="AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型：《从工具到自我进化》第 7 章 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型","url":"https://wikieden.github.io/self-improving-robots/animations/07-aw0-mask.html","description":"AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型：《从工具到自我进化》第 7 章 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/self-improving-robots/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"从工具到自我进化","item":"https://wikieden.github.io/self-improving-robots/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/self-improving-robots/animations/"},{"@type":"ListItem","position":4,"name":"AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型"}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AW-0 块因果注意力与三种去噪 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型 · 从工具到自我进化</title><link rel="stylesheet" href="anim.css"></head>
 <body><main>
 <h1>第 7 章 · AW-0：C → V → A 的块因果 mask 和一起去噪</h1>
 <p class="sub">配套讲义：<a href="../lessons/07-agentic-wam.html">第 7 章 · WAM 与 Agentic WAM：把计划、想象和动作放进一个模型</a> 第二、三步。token 个数是编的小数字（C 代码 4、V 视频 6、A 动作 3）。<br>缩写：AW-0 = Agentic World action model 第 0 版；C / V / A = Code / Video / Action（代码 / 视频 / 动作）专家。</p>
